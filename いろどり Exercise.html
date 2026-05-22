@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)https://irodori-52d66e.netlify.app/ -->
+<html lang="ja" style="--primary: #2e7d32; --primary-light: #e8f5e9; --accent: #795548; --accent-light: #efebe9; --selected: #388e3c; --selected-light: #e8f5e9; --bg: #f1f8e9; --card: #ffffff; --border: #c8e6c9; --text: #1b2e1b; --green: #2e7d32; --red: #c62828;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>いろどり Exercise</title>
+<link href="./いろどり Exercise_files/css2" rel="stylesheet">
+<style>
+:root{
+  --primary:#d4603a; --primary-light:#f5e0d6;
+  --accent:#3a7ca5;  --accent-light:#deeef8;
+  --green:#2e8b57;   --green-light:#d6f0e2;
+  --red:#c0392b;     --red-light:#fde8e6;
+  --selected:#5b6cf0; --selected-light:#eef0ff;
+  --gold:#b8860b;    --gold-light:#fff8dc;
+  --gray:#888; --border:#e8ddd0; --bg:#fdf6ee; --card:#fff; --text:#2a2218;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:60px;}
+
+/* ─── APP TABS ─── */
+.app-tabs{display:flex;background:var(--primary);}
+.app-tab{flex:1;padding:13px;text-align:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:3px solid transparent;}
+.app-tab.active{color:#fff;border-bottom-color:#fff;}
+.view{display:none;} .view.active{display:block;}
+
+/* ─── HEADER ─── */
+.ex-header{background:var(--primary);color:white;padding:16px 20px 12px;text-align:center;position:relative;overflow:hidden;}
+.ex-header::before{content:'';position:absolute;top:-28px;right:-28px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.07);}
+.h-label{font-size:10px;letter-spacing:3px;opacity:.8;text-transform:uppercase;margin-bottom:4px;}
+.h-title{font-size:20px;font-weight:700;}
+.h-sub{font-size:11px;opacity:.75;margin-top:4px;}
+.save-banner{background:var(--green);color:white;text-align:center;padding:5px;font-size:11px;display:none;}
+.save-banner.show{display:block;}
+.prog-wrap{background:#e8ddd0;padding:11px 18px;display:flex;align-items:center;gap:10px;}
+.prog-bg{flex:1;height:7px;background:#d4c5b2;border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--primary);border-radius:99px;transition:width .5s;width:0%;}
+.prog-txt{font-size:11px;color:var(--gray);min-width:44px;text-align:right;}
+.resume-badge{font-size:10px;background:var(--gold-light);color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:2px 9px;white-space:nowrap;}
+
+/* ─── SECTION TABS ─── */
+.sec-tabs{display:flex;overflow-x:auto;background:white;border-bottom:2px solid var(--border);padding:0 12px;gap:2px;}
+.sec-tab{padding:10px 13px;font-size:11px;font-weight:500;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;margin-bottom:-2px;transition:all .2s;}
+.sec-tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:700;}
+.sec-tab.done::after{content:' ✓';color:var(--green);}
+.container{max-width:680px;margin:0 auto;padding:16px 14px;}
+.legend-box{background:#f8f4ee;border:1px solid #e0d5c5;border-radius:10px;padding:9px 13px;margin-bottom:12px;font-size:10.5px;line-height:2;}
+.legend-box b{color:var(--primary);}
+
+/* ─── HISTORY ─── */
+.hist-panel{background:white;border:1.5px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:16px;display:none;}
+.hist-panel.show{display:block;}
+.hist-title{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:10px;}
+.hist-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0e8d8;font-size:12px;}
+.hist-row:last-child{border-bottom:none;}
+
+/* ─── SECTION CONTAINER ─── */
+.ex-sec{display:none;} .ex-sec.active{display:block;}
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sec-badge{background:var(--primary);color:white;font-size:10px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:1px;}
+.sec-title-text{font-size:15px;font-weight:700;}
+.sec-instr{font-size:11px;color:var(--gray);background:var(--accent-light);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;margin-bottom:14px;line-height:1.9;}
+.sec-instr em{color:#5a8aaa;} .sec-instr em.eng{color:#aaa;font-style:normal;}
+
+/* ─── Q CARD ─── */
+.q-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;}
+.q-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.06);}
+.q-num{font-size:9px;color:var(--primary);font-weight:700;letter-spacing:2px;margin-bottom:6px;}
+.q-text{font-size:15px;line-height:2.6;margin-bottom:3px;}
+.q-text ruby{ruby-position:over;} .q-text rt{font-size:9px;color:var(--red);}
+.q-rom{font-size:10px;color:#7f8c8d;font-style:italic;margin-bottom:2px;}
+.q-eng{font-size:11px;color:#aaa;margin-bottom:10px;}
+.q-img-wrap{margin-bottom:10px;border-radius:10px;overflow:hidden;border:1.5px solid var(--border);}
+.q-img-wrap img{width:100%;max-height:200px;object-fit:contain;display:block;}
+
+/* ─── TF ─── */
+.tf-row{display:flex;gap:10px;}
+.tf-btn{flex:1;padding:12px 8px;border-radius:10px;border:2px solid var(--border);background:white;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;line-height:1.5;}
+.tf-btn .rom{font-size:9px;color:#aaa;font-style:italic;display:block;font-weight:400;}
+.tf-btn:hover{border-color:var(--selected);background:var(--selected-light);}
+.tf-btn.selected-neutral{border-color:var(--selected)!important;background:var(--selected-light)!important;color:var(--selected)!important;}
+.tf-btn.correct{background:var(--green-light)!important;border-color:var(--green)!important;color:var(--green)!important;}
+.tf-btn.wrong{background:var(--red-light)!important;border-color:var(--red)!important;color:var(--red)!important;}
+.tf-btn.reveal{background:var(--green-light)!important;border-color:var(--green)!important;color:var(--green)!important;opacity:.7;}
+.tf-btn.disabled{pointer-events:none;}
+
+/* ─── MC ─── */
+.mc-options{display:flex;flex-direction:column;gap:8px;}
+.mc-btn{padding:11px 14px;border-radius:10px;border:2px solid var(--border);background:white;font-family:inherit;font-size:13px;text-align:left;cursor:pointer;transition:all .18s;line-height:2.1;}
+.mc-btn ruby{ruby-position:over;} .mc-btn rt{font-size:8px;color:var(--red);}
+.mc-btn .rom{font-size:9.5px;color:#7f8c8d;font-style:italic;display:block;line-height:1.4;}
+.mc-btn .opt-img{width:100%;max-height:110px;object-fit:contain;border-radius:6px;margin-top:5px;border:1px solid var(--border);}
+.mc-btn:hover{border-color:var(--selected);background:var(--selected-light);}
+.mc-btn.selected-neutral{border-color:var(--selected);background:var(--selected-light);color:var(--selected);font-weight:600;}
+.mc-btn.correct{background:var(--green-light);border-color:var(--green);color:var(--green);font-weight:700;}
+.mc-btn.wrong{background:var(--red-light);border-color:var(--red);color:var(--red);}
+.mc-btn.reveal{background:var(--green-light);border-color:var(--green);color:var(--green);opacity:.7;}
+.mc-btn.disabled{pointer-events:none;}
+
+/* ─── FILL ─── */
+.hint-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;}
+.chip{background:var(--accent-light);border:1px solid #b0d4ea;border-radius:99px;padding:4px 12px;font-size:11px;color:var(--accent);cursor:pointer;}
+.chip:hover{background:#c8e4f4;} .chip.used{opacity:.35;text-decoration:line-through;pointer-events:none;}
+.chip .rom{font-size:9px;color:#7f8c8d;font-style:italic;}
+.blank-input{border:2px solid var(--border);border-radius:8px;padding:9px 13px;font-size:15px;font-family:inherit;width:100%;margin-bottom:9px;outline:none;background:white;transition:border-color .2s;}
+.blank-input:focus{border-color:var(--accent);}
+.blank-input.selected-neutral{border-color:var(--selected);background:var(--selected-light);}
+.blank-input.correct{border-color:var(--green);background:var(--green-light);}
+.blank-input.wrong{border-color:var(--red);background:var(--red-light);}
+.check-btn{background:var(--accent);color:white;border:none;border-radius:8px;padding:9px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.check-btn:hover{background:#2f6a8f;}
+
+/* ─── MATCH ─── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-item{padding:9px 12px;border-radius:10px;border:2px solid var(--border);background:white;font-size:13px;cursor:pointer;transition:all .18s;min-height:52px;display:flex;align-items:center;flex-direction:column;justify-content:center;}
+.match-item ruby{ruby-position:over;} .match-item rt{font-size:8px;color:var(--red);}
+.match-item .rom{font-size:9px;color:#7f8c8d;font-style:italic;display:block;}
+.match-item img{width:100%;max-height:65px;object-fit:contain;border-radius:5px;margin-bottom:3px;}
+.match-item:hover{border-color:var(--selected);background:var(--selected-light);}
+.match-item.selected{border-color:var(--selected);background:var(--selected-light);font-weight:700;}
+.match-item.matched{border-color:var(--green);background:var(--green-light);pointer-events:none;}
+.match-item.wrong-flash{border-color:var(--red);background:var(--red-light);}
+.match-item.matched-neutral{border-color:var(--selected);background:var(--selected-light);pointer-events:none;}
+
+/* ─── FEEDBACK ─── */
+.feedback{margin-top:8px;padding:9px 13px;border-radius:8px;font-size:12px;line-height:1.7;display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:var(--green-light);color:var(--green);border-left:3px solid var(--green);}
+.feedback.ng{background:var(--red-light);color:var(--red);border-left:3px solid var(--red);}
+.feedback.neutral{background:var(--selected-light);color:var(--selected);border-left:3px solid var(--selected);}
+
+/* ─── SCORE ─── */
+.score-card{display:none;background:white;border:2px solid var(--primary);border-radius:18px;padding:26px 20px;text-align:center;margin-top:10px;}
+.score-card.show{display:block;}
+.score-emoji{font-size:46px;margin-bottom:8px;}
+.score-num{font-size:32px;font-weight:700;color:var(--primary);}
+.score-lbl{font-size:12px;color:var(--gray);margin-top:3px;}
+.score-msg{font-size:14px;margin-top:10px;font-weight:500;}
+.score-date{font-size:10px;color:var(--gray);margin-top:5px;}
+.score-acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.btn-retry{background:var(--primary);color:white;border:none;border-radius:10px;padding:11px 22px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-hist{background:white;color:var(--gold);border:2px solid var(--gold);border-radius:10px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+
+/* ─── NEXT BTN ─── */
+.next-btn{display:block;width:100%;margin-top:18px;background:var(--primary);color:white;border:none;border-radius:12px;padding:13px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+.next-btn:hover{background:#b84e2a;}
+.next-btn:disabled{background:#ccc;cursor:default;}
+
+/* ════════════════ EDITOR ════════════════ */
+.ed-wrap{max-width:700px;margin:0 auto;padding:16px 14px;}
+.ed-topbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.ed-topbar h3{font-size:15px;font-weight:700;flex:1;}
+.btn-save{background:var(--primary);color:white;border:none;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-save:hover{background:#b84e2a;}
+.btn-apply{background:var(--green);color:white;border:none;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-apply:hover{background:#236b42;}
+.info-bar{font-size:11px;color:var(--gray);background:#f0f4f0;border-radius:8px;padding:8px 12px;margin-bottom:14px;line-height:1.7;border-left:3px solid var(--green);}
+.ed-tabs{display:flex;gap:3px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto;}
+.ed-tab{background:none;border:none;border-bottom:2px solid transparent;padding:8px 13px;font-size:12px;color:var(--gray);margin-bottom:-1px;white-space:nowrap;cursor:pointer;font-family:inherit;}
+.ed-tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:700;}
+.ed-sec{display:none;} .ed-sec.active{display:block;}
+.ed-card{background:white;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;}
+.ed-q-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.ed-q-num{font-size:10px;font-weight:700;color:var(--primary);letter-spacing:1px;flex:1;}
+.btn-rm{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--gray);cursor:pointer;font-family:inherit;}
+.btn-rm:hover{border-color:var(--red);color:var(--red);}
+label.ed{display:block;font-size:11px;color:var(--gray);margin-bottom:3px;margin-top:10px;}
+label.ed:first-of-type{margin-top:0;}
+input.ed,textarea.ed,select.ed{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13px;color:var(--text);background:white;outline:none;}
+input.ed:focus,textarea.ed:focus,select.ed:focus{border-color:var(--primary);}
+textarea.ed{resize:vertical;min-height:54px;line-height:1.6;}
+.opts-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.opt-row{display:flex;align-items:flex-start;gap:6px;background:#faf9f6;border:1px solid var(--border);border-radius:10px;padding:8px;}
+.opt-lbl{font-size:12px;color:var(--gray);min-width:18px;padding-top:8px;}
+.opt-fields{flex:1;display:flex;flex-direction:column;gap:5px;}
+.opt-fields input.ed{font-size:12px;}
+.opt-cor{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:none;font-size:12px;cursor:pointer;flex-shrink:0;margin-top:2px;}
+.opt-cor.yes{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.tf-answers{display:flex;gap:8px;margin-top:8px;}
+.tf-ed-btn{flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);background:white;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--text);}
+.tf-ed-btn.sel{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.fill-hints{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.hint-row{display:flex;gap:6px;align-items:center;}
+.hint-row input.ed{flex:1;}
+.ans-list{display:flex;flex-direction:column;gap:4px;margin-top:8px;}
+.ans-row{display:flex;gap:6px;align-items:center;}
+.ans-row input.ed{flex:1;}
+.btn-del{background:none;border:none;color:var(--gray);font-size:16px;cursor:pointer;padding:0 4px;}
+.btn-del:hover{color:var(--red);}
+.btn-add-item{background:none;border:1px dashed var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--gray);cursor:pointer;margin-top:4px;font-family:inherit;}
+.btn-add-item:hover{border-color:var(--accent);color:var(--accent);}
+.btn-add-q{background:none;border:1px dashed var(--border);border-radius:10px;padding:10px;font-size:13px;color:var(--gray);cursor:pointer;width:100%;margin-top:4px;font-family:inherit;}
+.btn-add-q:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ─ Image upload ─ */
+.img-box{border:2px dashed var(--border);border-radius:10px;padding:9px;margin-top:8px;background:#faf9f6;}
+.img-box .img-prev{width:100%;max-height:140px;object-fit:contain;border-radius:7px;margin-bottom:7px;display:none;border:1px solid var(--border);}
+.img-box .img-prev.show{display:block;}
+.img-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.btn-img{background:var(--accent-light);border:1px solid #b0d4ea;color:var(--accent);border-radius:7px;padding:5px 11px;font-size:11px;font-family:inherit;cursor:pointer;font-weight:600;}
+.btn-img-rm{background:none;border:1px solid var(--border);color:var(--gray);border-radius:7px;padding:5px 9px;font-size:11px;font-family:inherit;cursor:pointer;}
+.img-stat{font-size:10px;color:var(--gray);font-style:italic;}
+input[type=file]{display:none;}
+
+/* ─ Section manager ─ */
+.sec-manager{display:flex;flex-direction:column;gap:10px;}
+.sec-item{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.sec-item-head{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:pointer;user-select:none;}
+.sec-drag{color:#ccc;font-size:14px;cursor:grab;}
+.sec-item-label{font-size:13px;font-weight:700;flex:1;}
+.sec-type-badge{font-size:10px;background:var(--accent-light);color:var(--accent);border-radius:99px;padding:2px 9px;}
+.sec-item-body{padding:0 16px 14px;display:none;}
+.sec-item-body.open{display:block;}
+.sec-type-picker{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.type-btn{padding:7px 13px;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s;}
+.type-btn:hover{border-color:var(--accent);}
+.type-btn.active-type{border-color:var(--primary);background:var(--primary-light);font-weight:700;color:var(--primary);}
+.sec-actions{display:flex;gap:6px;flex-shrink:0;}
+.btn-sec-del{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--gray);cursor:pointer;font-family:inherit;}
+.btn-sec-del:hover{border-color:var(--red);color:var(--red);}
+.btn-sec-up,.btn-sec-dn{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:12px;color:var(--gray);cursor:pointer;}
+.add-sec-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.btn-add-sec{flex:1;min-width:130px;padding:10px 8px;border-radius:10px;border:1.5px dashed var(--border);background:white;font-family:inherit;font-size:12px;color:var(--gray);cursor:pointer;text-align:center;}
+.btn-add-sec:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ─ Features toggles ─ */
+.feat-list{display:flex;flex-direction:column;gap:0;}
+.feat-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);}
+.feat-row:last-child{border-bottom:none;}
+.feat-info{flex:1;}
+.feat-label{font-size:13px;font-weight:600;color:var(--text);}
+.feat-desc{font-size:11px;color:var(--gray);margin-top:2px;}
+.toggle-wrap{position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex-shrink:0;}
+.toggle-wrap input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;background:#ccc;border-radius:99px;transition:.2s;}
+.toggle-thumb{position:absolute;left:3px;top:3px;width:18px;height:18px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.toggle-wrap input:checked ~ .toggle-track{background:var(--primary);}
+.toggle-wrap input:checked ~ .toggle-thumb{left:23px;}
+
+/* ─ Color controls ─ */
+.color-row-item{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.color-row-item input[type=color]{width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;padding:0;flex-shrink:0;}
+.color-info{flex:1;}
+.color-lbl{font-size:12px;font-weight:500;}
+.color-var{font-size:10px;color:var(--gray);font-style:italic;}
+.btn-reset-c{background:none;border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:10px;color:var(--gray);cursor:pointer;flex-shrink:0;}
+
+/* ─ Themes ─ */
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.theme-btn{padding:10px 6px;border-radius:10px;border:1.5px solid var(--border);background:white;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;color:var(--text);}
+.theme-btn:hover{border-color:var(--primary);background:var(--primary-light);}
+
+/* ─ Range sliders ─ */
+input[type=range]{-webkit-appearance:none;height:5px;border-radius:99px;background:var(--border);outline:none;cursor:pointer;width:100%;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--primary);cursor:pointer;}
+.range-row{display:flex;align-items:center;gap:10px;}
+.range-val{font-size:11px;color:var(--gray);min-width:36px;text-align:right;}
+
+/* ─ Password modal ─ */
+.pw-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;}
+.pw-overlay.show{display:flex;}
+.pw-box{background:#fff;border-radius:18px;padding:30px 26px;max-width:310px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.18);}
+.pw-icon{font-size:34px;margin-bottom:8px;}
+.pw-title{font-size:15px;font-weight:700;margin-bottom:4px;}
+.pw-sub{font-size:12px;color:var(--gray);margin-bottom:16px;}
+.pw-input{width:100%;border:2px solid var(--border);border-radius:10px;padding:10px 14px;font-size:15px;font-family:inherit;outline:none;margin-bottom:6px;text-align:center;}
+.pw-input:focus{border-color:var(--primary);}
+.pw-err{font-size:11px;color:var(--red);min-height:14px;margin-bottom:8px;}
+.pw-btn{width:100%;background:var(--primary);color:white;border:none;border-radius:10px;padding:11px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:7px;}
+.pw-cancel{width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:9px;font-family:inherit;font-size:13px;color:var(--gray);cursor:pointer;}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:8px 20px;border-radius:99px;font-size:13px;display:none;z-index:9998;}
+.toast.show{display:block;}
+.size-btn{flex:1;padding:8px;border-radius:8px;border:1.5px solid var(--border);background:white;font-family:inherit;font-size:12px;cursor:pointer;text-align:center;}
+.size-btn.sel{border-color:var(--primary);background:var(--primary-light);font-weight:700;color:var(--primary);}
+
+/* ─ Per-question toggles ─ */
+.q-toggles{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.q-tog-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--gray);}
+.mini-tog{position:relative;display:inline-block;width:32px;height:17px;cursor:pointer;}
+.mini-tog input{opacity:0;width:0;height:0;position:absolute;}
+.mini-track{position:absolute;inset:0;background:#ccc;border-radius:99px;transition:.18s;}
+.mini-thumb{position:absolute;left:2px;top:1.5px;width:14px;height:14px;background:white;border-radius:50%;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.mini-tog input:checked ~ .mini-track{background:var(--primary);}
+.mini-tog input:checked ~ .mini-thumb{left:16px;}
+
+/* ─── REVIEW PANEL ─── */
+.review-attempt{background:#f8f4ee;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
+.review-attempt-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.review-attempt-date{font-size:11px;color:var(--gray);}
+.review-attempt-score{font-size:13px;font-weight:700;color:var(--primary);}
+.review-q{margin-bottom:10px;padding:10px;border-radius:8px;background:white;border:1px solid var(--border);}
+.review-q-text{font-size:13px;line-height:2;margin-bottom:5px;}
+.review-q-text ruby{ruby-position:over;} .review-q-text rt{font-size:8px;color:var(--red);}
+.review-ans{font-size:12px;padding:5px 10px;border-radius:6px;display:inline-block;margin-top:4px;}
+.review-ans.correct{background:var(--green-light);color:var(--green);}
+.review-ans.wrong{background:var(--red-light);color:var(--red);}
+.review-ans.neutral{background:var(--selected-light);color:var(--selected);}
+.review-correct-ans{font-size:11px;color:var(--green);margin-top:3px;}
+.review-section-title{font-size:12px;font-weight:700;color:var(--accent);margin:12px 0 6px;letter-spacing:1px;text-transform:uppercase;}
+.review-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.review-tab{padding:6px 14px;border-radius:99px;border:1.5px solid var(--border);background:white;font-family:inherit;font-size:12px;cursor:pointer;color:var(--gray);transition:all .15s;}
+.review-tab.active{border-color:var(--accent);background:var(--accent-light);color:var(--accent);font-weight:700;}
+</style>
+
+<script id="__ED__">
+window.__ED__={D:{"sections":[{"id":"s0","type":"tf","badge":"PART 1","title":"○か✕か？ — True or False?","instr":"文を読んでください。正しいときは「○」。","rom":"bun wo yonde kudasai.","eng":"Read and press ○ or ✕."},{"id":"s1","type":"mc","badge":"PART 2","title":"えらんでください — Choose","instr":"正しい答えをえらんでください。","rom":"tadashii kotae wo erande kudasai.","eng":"Choose the correct answer."},{"id":"s2","type":"fill","badge":"PART 3","title":"ことばをかいてください — Fill in","instr":"ひらがなでかいてください。","rom":"hiragana de kaite kudasai.","eng":"Write in hiragana."}],"tf":[{"id":"tf0","ja":"<ruby>制服<rt>せいふく</rt></ruby>はきれいにしてください。","rom":"Seifuku wa kirei ni shite kudasai.","eng":"Keep the uniform clean.","answer":true,"img":null,"showRom":true,"showEng":false},{"id":"tf1","ja":"サンダルをはいてもいいです。","rom":"Sandaru wo haite mo ii desu.","eng":"Sandals are OK.","answer":false,"img":null,"showRom":true,"showEng":false},{"id":"tf2","ja":"<ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いときは、<ruby>結<rt>むす</rt></ruby>んでください。","rom":"Kami ga nagai toki wa, musunde kudasai.","eng":"Tie long hair.","answer":true,"img":null,"showRom":true,"showEng":false},{"id":"tf3","ja":"<ruby>料理<rt>りょうり</rt></ruby>するとき、ネックレスをしてもいいです。","rom":"Ryouri suru toki, nekkuresu wo shite mo ii desu.","eng":"Necklaces OK when cooking.","answer":false,"img":null,"showRom":true,"showEng":false},{"id":"tf4","ja":"<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いときは<ruby>前<rt>まえ</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>してください。","rom":"Taichou ga warui toki wa mae ni renraku shite kudasai.","eng":"Contact us when unwell.","answer":true,"img":null,"showRom":true,"showEng":false}],"mc":[{"id":"mc0","ja":"<ruby>爪<rt>つめ</rt></ruby>はどうしますか？","rom":"Tsume wa dou shimasu ka?","eng":"What do you do with nails?","multi":false,"img":null,"showRom":true,"showEng":false,"options":[{"ja":"<ruby>長<rt>なが</rt></ruby>くしてください。","rom":"Nagaku shite kudasai.","correct":false,"img":null},{"ja":"<ruby>短<rt>みじか</rt></ruby>く<ruby>切<rt>き</rt></ruby>ってください。","rom":"Mijikaku kitte kudasai.","correct":true,"img":null},{"ja":"マニキュアをぬってください。","rom":"Manikyua wo nutte kudasai.","correct":false,"img":null}]},{"id":"mc1","ja":"どの<ruby>髪色<rt>かみいろ</rt></ruby>はだめですか？","rom":"Dono kamiiro wa dame desu ka?","eng":"Which hair colors are not allowed?","multi":false,"img":null,"showRom":true,"showEng":false,"options":[{"ja":"<ruby>黒<rt>くろ</rt></ruby>と<ruby>茶色<rt>ちゃいろ</rt></ruby>","rom":"kuro to chairo","correct":false,"img":null},{"ja":"ピンクと<ruby>緑<rt>みどり</rt></ruby>と<ruby>青<rt>あお</rt></ruby>","rom":"pinku to midori to ao","correct":true,"img":null},{"ja":"<ruby>白<rt>しろ</rt></ruby>と<ruby>金色<rt>きんいろ</rt></ruby>","rom":"shiro to kin'iro","correct":false,"img":null}]}],"fill":[{"id":"f0","ja":"<ruby>制服<rt>せいふく</rt></ruby>はいつも（　　　）にしてください。","rom":"Seifuku wa itsumo (　) ni shite kudasai.","eng":"Keep uniform always (　).","hints":[{"ja":"せいけつ","rom":"seiketsu"},{"ja":"きれい","rom":"kirei"}],"answers":["せいけつ","きれい"],"img":null,"showRom":true,"showEng":false},{"id":"f1","ja":"<ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いときは、かならず（　　　）でください。","rom":"Kami ga nagai toki wa, kanarazu (　) de kudasai.","eng":"When long, please (　) hair.","hints":[{"ja":"むすん","rom":"musun"},{"ja":"きって","rom":"kitte"}],"answers":["むすん"],"img":null,"showRom":true,"showEng":false},{"id":"f2","ja":"マニキュアとジェルネイルは（　　　）です。","rom":"Manikyua to jeru neiru wa (　) desu.","eng":"Nail polish is (　).","hints":[{"ja":"だめ","rom":"dame"},{"ja":"いい","rom":"ii"}],"answers":["だめ"],"img":null,"showRom":true,"showEng":false}],"match":[{"id":"m0","left":{"ja":"<ruby>制服<rt>せいふく</rt></ruby>","rom":"seifuku","img":null},"right":"Uniform"},{"id":"m1","left":{"ja":"<ruby>清潔<rt>せいけつ</rt></ruby>","rom":"seiketsu","img":null},"right":"Clean"},{"id":"m2","left":{"ja":"<ruby>爪<rt>つめ</rt></ruby>","rom":"tsume","img":null},"right":"Nails"},{"id":"m3","left":{"ja":"<ruby>連絡<rt>れんらく</rt></ruby>","rom":"renraku","img":null},"right":"Contact"},{"id":"m4","left":{"ja":"<ruby>消毒<rt>しょうどく</rt></ruby>","rom":"shoudoku","img":null},"right":"Disinfect"}]},ds:{"dc-primary":"#2e7d32","dc-pl":"#e8f5e9","dc-accent":"#795548","dc-al":"#efebe9","dc-selected":"#388e3c","dc-sel-light":"#e8f5e9","dc-bg":"#f1f8e9","dc-card":"#ffffff","dc-border":"#c8e6c9","dc-text":"#1b2e1b","dc-green":"#2e7d32","dc-red":"#c62828","font":"'Zen Maru Gothic',sans-serif","qs":"15","br":"14","sh":"none","hl":"A1 Level · いろどり酒場","ht":"🍱 バイトのルール — 練習","hs":"part time Rules Exercise","feats":{"fFeedback":false,"fReveal":false,"fFeedbackMsg":false,"fHints":true,"fLegend":true,"fProgress":true,"fHistory":true,"fQNum":true}},imgs:{},feats:{"fFeedback":false,"fReveal":false,"fFeedbackMsg":false,"fHints":true,"fLegend":true,"fProgress":true,"fHistory":true,"fQNum":true}};
+</script>
+<style type="text/css">[data-sonner-toaster][dir=ltr],html[dir=ltr]{--toast-icon-margin-start:-3px;--toast-icon-margin-end:4px;--toast-svg-margin-start:-1px;--toast-svg-margin-end:0px;--toast-button-margin-start:auto;--toast-button-margin-end:0;--toast-close-button-start:0;--toast-close-button-end:unset;--toast-close-button-transform:translate(-35%, -35%)}[data-sonner-toaster][dir=rtl],html[dir=rtl]{--toast-icon-margin-start:4px;--toast-icon-margin-end:-3px;--toast-svg-margin-start:0px;--toast-svg-margin-end:-1px;--toast-button-margin-start:0;--toast-button-margin-end:auto;--toast-close-button-start:unset;--toast-close-button-end:0;--toast-close-button-transform:translate(35%, -35%)}[data-sonner-toaster]{position:fixed;width:var(--width);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;--gray1:hsl(0, 0%, 99%);--gray2:hsl(0, 0%, 97.3%);--gray3:hsl(0, 0%, 95.1%);--gray4:hsl(0, 0%, 93%);--gray5:hsl(0, 0%, 90.9%);--gray6:hsl(0, 0%, 88.7%);--gray7:hsl(0, 0%, 85.8%);--gray8:hsl(0, 0%, 78%);--gray9:hsl(0, 0%, 56.1%);--gray10:hsl(0, 0%, 52.3%);--gray11:hsl(0, 0%, 43.5%);--gray12:hsl(0, 0%, 9%);--border-radius:8px;box-sizing:border-box;padding:0;margin:0;list-style:none;outline:0;z-index:999999999;transition:transform .4s ease}@media (hover:none) and (pointer:coarse){[data-sonner-toaster][data-lifted=true]{transform:none}}[data-sonner-toaster][data-x-position=right]{right:var(--offset-right)}[data-sonner-toaster][data-x-position=left]{left:var(--offset-left)}[data-sonner-toaster][data-x-position=center]{left:50%;transform:translateX(-50%)}[data-sonner-toaster][data-y-position=top]{top:var(--offset-top)}[data-sonner-toaster][data-y-position=bottom]{bottom:var(--offset-bottom)}[data-sonner-toast]{--y:translateY(100%);--lift-amount:calc(var(--lift) * var(--gap));z-index:var(--z-index);position:absolute;opacity:0;transform:var(--y);touch-action:none;transition:transform .4s,opacity .4s,height .4s,box-shadow .2s;box-sizing:border-box;outline:0;overflow-wrap:anywhere}[data-sonner-toast][data-styled=true]{padding:16px;background:var(--normal-bg);border:1px solid var(--normal-border);color:var(--normal-text);border-radius:var(--border-radius);box-shadow:0 4px 12px rgba(0,0,0,.1);width:var(--width);font-size:13px;display:flex;align-items:center;gap:6px}[data-sonner-toast]:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.1),0 0 0 2px rgba(0,0,0,.2)}[data-sonner-toast][data-y-position=top]{top:0;--y:translateY(-100%);--lift:1;--lift-amount:calc(1 * var(--gap))}[data-sonner-toast][data-y-position=bottom]{bottom:0;--y:translateY(100%);--lift:-1;--lift-amount:calc(var(--lift) * var(--gap))}[data-sonner-toast][data-styled=true] [data-description]{font-weight:400;line-height:1.4;color:#3f3f3f}[data-rich-colors=true][data-sonner-toast][data-styled=true] [data-description]{color:inherit}[data-sonner-toaster][data-sonner-theme=dark] [data-description]{color:#e8e8e8}[data-sonner-toast][data-styled=true] [data-title]{font-weight:500;line-height:1.5;color:inherit}[data-sonner-toast][data-styled=true] [data-icon]{display:flex;height:16px;width:16px;position:relative;justify-content:flex-start;align-items:center;flex-shrink:0;margin-left:var(--toast-icon-margin-start);margin-right:var(--toast-icon-margin-end)}[data-sonner-toast][data-promise=true] [data-icon]>svg{opacity:0;transform:scale(.8);transform-origin:center;animation:sonner-fade-in .3s ease forwards}[data-sonner-toast][data-styled=true] [data-icon]>*{flex-shrink:0}[data-sonner-toast][data-styled=true] [data-icon] svg{margin-left:var(--toast-svg-margin-start);margin-right:var(--toast-svg-margin-end)}[data-sonner-toast][data-styled=true] [data-content]{display:flex;flex-direction:column;gap:2px}[data-sonner-toast][data-styled=true] [data-button]{border-radius:4px;padding-left:8px;padding-right:8px;height:24px;font-size:12px;color:var(--normal-bg);background:var(--normal-text);margin-left:var(--toast-button-margin-start);margin-right:var(--toast-button-margin-end);border:none;font-weight:500;cursor:pointer;outline:0;display:flex;align-items:center;flex-shrink:0;transition:opacity .4s,box-shadow .2s}[data-sonner-toast][data-styled=true] [data-button]:focus-visible{box-shadow:0 0 0 2px rgba(0,0,0,.4)}[data-sonner-toast][data-styled=true] [data-button]:first-of-type{margin-left:var(--toast-button-margin-start);margin-right:var(--toast-button-margin-end)}[data-sonner-toast][data-styled=true] [data-cancel]{color:var(--normal-text);background:rgba(0,0,0,.08)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-styled=true] [data-cancel]{background:rgba(255,255,255,.3)}[data-sonner-toast][data-styled=true] [data-close-button]{position:absolute;left:var(--toast-close-button-start);right:var(--toast-close-button-end);top:0;height:20px;width:20px;display:flex;justify-content:center;align-items:center;padding:0;color:var(--gray12);background:var(--normal-bg);border:1px solid var(--gray4);transform:var(--toast-close-button-transform);border-radius:50%;cursor:pointer;z-index:1;transition:opacity .1s,background .2s,border-color .2s}[data-sonner-toast][data-styled=true] [data-close-button]:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.1),0 0 0 2px rgba(0,0,0,.2)}[data-sonner-toast][data-styled=true] [data-disabled=true]{cursor:not-allowed}[data-sonner-toast][data-styled=true]:hover [data-close-button]:hover{background:var(--gray2);border-color:var(--gray5)}[data-sonner-toast][data-swiping=true]::before{content:'';position:absolute;left:-100%;right:-100%;height:100%;z-index:-1}[data-sonner-toast][data-y-position=top][data-swiping=true]::before{bottom:50%;transform:scaleY(3) translateY(50%)}[data-sonner-toast][data-y-position=bottom][data-swiping=true]::before{top:50%;transform:scaleY(3) translateY(-50%)}[data-sonner-toast][data-swiping=false][data-removed=true]::before{content:'';position:absolute;inset:0;transform:scaleY(2)}[data-sonner-toast][data-expanded=true]::after{content:'';position:absolute;left:0;height:calc(var(--gap) + 1px);bottom:100%;width:100%}[data-sonner-toast][data-mounted=true]{--y:translateY(0);opacity:1}[data-sonner-toast][data-expanded=false][data-front=false]{--scale:var(--toasts-before) * 0.05 + 1;--y:translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale)));height:var(--front-toast-height)}[data-sonner-toast]>*{transition:opacity .4s}[data-sonner-toast][data-x-position=right]{right:0}[data-sonner-toast][data-x-position=left]{left:0}[data-sonner-toast][data-expanded=false][data-front=false][data-styled=true]>*{opacity:0}[data-sonner-toast][data-visible=false]{opacity:0;pointer-events:none}[data-sonner-toast][data-mounted=true][data-expanded=true]{--y:translateY(calc(var(--lift) * var(--offset)));height:var(--initial-height)}[data-sonner-toast][data-removed=true][data-front=true][data-swipe-out=false]{--y:translateY(calc(var(--lift) * -100%));opacity:0}[data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=true]{--y:translateY(calc(var(--lift) * var(--offset) + var(--lift) * -100%));opacity:0}[data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=false]{--y:translateY(40%);opacity:0;transition:transform .5s,opacity .2s}[data-sonner-toast][data-removed=true][data-front=false]::before{height:calc(var(--initial-height) + 20%)}[data-sonner-toast][data-swiping=true]{transform:var(--y) translateY(var(--swipe-amount-y,0)) translateX(var(--swipe-amount-x,0));transition:none}[data-sonner-toast][data-swiped=true]{user-select:none}[data-sonner-toast][data-swipe-out=true][data-y-position=bottom],[data-sonner-toast][data-swipe-out=true][data-y-position=top]{animation-duration:.2s;animation-timing-function:ease-out;animation-fill-mode:forwards}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=left]{animation-name:swipe-out-left}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=right]{animation-name:swipe-out-right}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=up]{animation-name:swipe-out-up}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=down]{animation-name:swipe-out-down}@keyframes swipe-out-left{from{transform:var(--y) translateX(var(--swipe-amount-x));opacity:1}to{transform:var(--y) translateX(calc(var(--swipe-amount-x) - 100%));opacity:0}}@keyframes swipe-out-right{from{transform:var(--y) translateX(var(--swipe-amount-x));opacity:1}to{transform:var(--y) translateX(calc(var(--swipe-amount-x) + 100%));opacity:0}}@keyframes swipe-out-up{from{transform:var(--y) translateY(var(--swipe-amount-y));opacity:1}to{transform:var(--y) translateY(calc(var(--swipe-amount-y) - 100%));opacity:0}}@keyframes swipe-out-down{from{transform:var(--y) translateY(var(--swipe-amount-y));opacity:1}to{transform:var(--y) translateY(calc(var(--swipe-amount-y) + 100%));opacity:0}}@media (max-width:600px){[data-sonner-toaster]{position:fixed;right:var(--mobile-offset-right);left:var(--mobile-offset-left);width:100%}[data-sonner-toaster][dir=rtl]{left:calc(var(--mobile-offset-left) * -1)}[data-sonner-toaster] [data-sonner-toast]{left:0;right:0;width:calc(100% - var(--mobile-offset-left) * 2)}[data-sonner-toaster][data-x-position=left]{left:var(--mobile-offset-left)}[data-sonner-toaster][data-y-position=bottom]{bottom:var(--mobile-offset-bottom)}[data-sonner-toaster][data-y-position=top]{top:var(--mobile-offset-top)}[data-sonner-toaster][data-x-position=center]{left:var(--mobile-offset-left);right:var(--mobile-offset-right);transform:none}}[data-sonner-toaster][data-sonner-theme=light]{--normal-bg:#fff;--normal-border:var(--gray4);--normal-text:var(--gray12);--success-bg:hsl(143, 85%, 96%);--success-border:hsl(145, 92%, 87%);--success-text:hsl(140, 100%, 27%);--info-bg:hsl(208, 100%, 97%);--info-border:hsl(221, 91%, 93%);--info-text:hsl(210, 92%, 45%);--warning-bg:hsl(49, 100%, 97%);--warning-border:hsl(49, 91%, 84%);--warning-text:hsl(31, 92%, 45%);--error-bg:hsl(359, 100%, 97%);--error-border:hsl(359, 100%, 94%);--error-text:hsl(360, 100%, 45%)}[data-sonner-toaster][data-sonner-theme=light] [data-sonner-toast][data-invert=true]{--normal-bg:#000;--normal-border:hsl(0, 0%, 20%);--normal-text:var(--gray1)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-invert=true]{--normal-bg:#fff;--normal-border:var(--gray3);--normal-text:var(--gray12)}[data-sonner-toaster][data-sonner-theme=dark]{--normal-bg:#000;--normal-bg-hover:hsl(0, 0%, 12%);--normal-border:hsl(0, 0%, 20%);--normal-border-hover:hsl(0, 0%, 25%);--normal-text:var(--gray1);--success-bg:hsl(150, 100%, 6%);--success-border:hsl(147, 100%, 12%);--success-text:hsl(150, 86%, 65%);--info-bg:hsl(215, 100%, 6%);--info-border:hsl(223, 43%, 17%);--info-text:hsl(216, 87%, 65%);--warning-bg:hsl(64, 100%, 6%);--warning-border:hsl(60, 100%, 9%);--warning-text:hsl(46, 87%, 65%);--error-bg:hsl(358, 76%, 10%);--error-border:hsl(357, 89%, 16%);--error-text:hsl(358, 100%, 81%)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]{background:var(--normal-bg);border-color:var(--normal-border);color:var(--normal-text)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]:hover{background:var(--normal-bg-hover);border-color:var(--normal-border-hover)}[data-rich-colors=true][data-sonner-toast][data-type=success]{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}[data-rich-colors=true][data-sonner-toast][data-type=success] [data-close-button]{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}[data-rich-colors=true][data-sonner-toast][data-type=info]{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}[data-rich-colors=true][data-sonner-toast][data-type=info] [data-close-button]{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}[data-rich-colors=true][data-sonner-toast][data-type=warning]{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}[data-rich-colors=true][data-sonner-toast][data-type=warning] [data-close-button]{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}[data-rich-colors=true][data-sonner-toast][data-type=error]{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}[data-rich-colors=true][data-sonner-toast][data-type=error] [data-close-button]{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}.sonner-loading-wrapper{--size:16px;height:var(--size);width:var(--size);position:absolute;inset:0;z-index:10}.sonner-loading-wrapper[data-visible=false]{transform-origin:center;animation:sonner-fade-out .2s ease forwards}.sonner-spinner{position:relative;top:50%;left:50%;height:var(--size);width:var(--size)}.sonner-loading-bar{animation:sonner-spin 1.2s linear infinite;background:var(--gray11);border-radius:6px;height:8%;left:-10%;position:absolute;top:-3.9%;width:24%}.sonner-loading-bar:first-child{animation-delay:-1.2s;transform:rotate(.0001deg) translate(146%)}.sonner-loading-bar:nth-child(2){animation-delay:-1.1s;transform:rotate(30deg) translate(146%)}.sonner-loading-bar:nth-child(3){animation-delay:-1s;transform:rotate(60deg) translate(146%)}.sonner-loading-bar:nth-child(4){animation-delay:-.9s;transform:rotate(90deg) translate(146%)}.sonner-loading-bar:nth-child(5){animation-delay:-.8s;transform:rotate(120deg) translate(146%)}.sonner-loading-bar:nth-child(6){animation-delay:-.7s;transform:rotate(150deg) translate(146%)}.sonner-loading-bar:nth-child(7){animation-delay:-.6s;transform:rotate(180deg) translate(146%)}.sonner-loading-bar:nth-child(8){animation-delay:-.5s;transform:rotate(210deg) translate(146%)}.sonner-loading-bar:nth-child(9){animation-delay:-.4s;transform:rotate(240deg) translate(146%)}.sonner-loading-bar:nth-child(10){animation-delay:-.3s;transform:rotate(270deg) translate(146%)}.sonner-loading-bar:nth-child(11){animation-delay:-.2s;transform:rotate(300deg) translate(146%)}.sonner-loading-bar:nth-child(12){animation-delay:-.1s;transform:rotate(330deg) translate(146%)}@keyframes sonner-fade-in{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}@keyframes sonner-fade-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}@keyframes sonner-spin{0%{opacity:1}100%{opacity:.15}}@media (prefers-reduced-motion){.sonner-loading-bar,[data-sonner-toast],[data-sonner-toast]>*{transition:none!important;animation:none!important}}.sonner-loader{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transform-origin:center;transition:opacity .2s,transform .2s}.sonner-loader[data-visible=false]{opacity:0;transform:scale(.8) translate(-50%,-50%)}</style></head>
+<body style="font-family: &quot;Zen Maru Gothic&quot;, sans-serif;">
+
+<!-- Password modal -->
+<div class="pw-overlay" id="pwModal">
+  <div class="pw-box">
+    <div class="pw-icon">🔐</div>
+    <div class="pw-title">Teacher Editor</div>
+    <div class="pw-sub">Enter password to continue</div>
+    <input class="pw-input" type="password" id="pwInput" placeholder="Password" onkeydown="if(event.key===&#39;Enter&#39;)checkPw()">
+    <div class="pw-err" id="pwErr"></div>
+    <button class="pw-btn" onclick="checkPw()">Enter</button>
+    <button class="pw-cancel" onclick="closePw()">Cancel</button>
+  </div>
+</div>
+
+<!-- App tabs -->
+<div class="app-tabs">
+  <div class="app-tab active" onclick="switchView(&#39;exercise&#39;)">📝 Exercise</div>
+  <div class="app-tab" onclick="requestEditor()">🔐 Teacher</div>
+</div>
+
+<!-- ════ EXERCISE VIEW ════ -->
+<div class="view active" id="view-exercise">
+  <div class="ex-header">
+    <div class="h-label" id="hLabel">A1 Level · いろどり酒場</div>
+    <div class="h-title" id="hTitle">🍱 バイトのルール — 練習</div>
+    <div class="h-sub" id="hSub">part time Rules Exercise</div>
+  </div>
+  <div class="save-banner" id="saveBanner">💾 Saved!</div>
+  <div class="prog-wrap">
+    <div class="prog-bg"><div class="prog-fill" id="progFill" style="width: 0%;"></div></div>
+    <div class="prog-txt" id="progTxt">0 / 3</div>
+    <div class="resume-badge" id="resumeBadge" style="display:none">📂 Resumed</div>
+  </div>
+  <div class="sec-tabs" id="secTabs"><div class="sec-tab active" id="stab0" onclick="goSec(0)">PART 1</div><div class="sec-tab" id="stab1" onclick="goSec(1)">PART 2</div><div class="sec-tab" id="stab2" onclick="goSec(2)">PART 3</div><div class="sec-tab" id="stabH" onclick="toggleHist()">📊</div></div>
+  <div class="container">
+    <div class="hist-panel" id="histPanel">
+      <div class="hist-title">📊 Past Results</div>
+      <div id="histList"><div class="hist-row"><div><b>#1</b> <span style="font-size:10px;color:var(--gray);">2026/5/22 13:15</span></div><div style="font-weight:700;color:var(--primary);">5/15 (33%)</div></div><div class="hist-row"><div><b>#2</b> <span style="font-size:10px;color:var(--gray);">2026/5/21 20:46</span></div><div style="font-weight:700;color:var(--primary);">6/15 (40%)</div></div></div>
+      <button style="margin-top:8px;background:none;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:4px 10px;font-size:10px;cursor:pointer;font-family:inherit;" onclick="clearHist()">🗑 Clear</button>
+    </div>
+
+    <!-- ANSWERS REVIEW PANEL -->
+    <div id="reviewPanel" style="display:none;background:white;border:1.5px solid var(--accent);border-radius:14px;padding:18px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div style="font-size:14px;font-weight:700;color:var(--accent);">📝 My Answers Review</div>
+        <button onclick="closeReview()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:3px 9px;font-size:12px;color:var(--gray);cursor:pointer;font-family:inherit;">✕ Close</button>
+      </div>
+      <div id="reviewContent"></div>
+    </div>
+    <div class="legend-box" id="legendBox">
+      📖 <b>Legend:</b>&nbsp;
+      <span style="color:var(--red);">red = furigana</span>&nbsp;&nbsp;
+      <span style="color:#7f8c8d;font-style:italic;">italic = romaji</span>
+    </div>
+    <div id="exRender"><div class="ex-sec active" id="exsec0"><div class="sec-header"><span class="sec-badge">PART 1</span><span class="sec-title-text">○か✕か？ — True or False?</span></div><div class="sec-instr">文を読んでください。正しいときは「○」。<br><em>bun wo yonde kudasai.</em><br><em class="eng">Read and press ○ or ✕.</em></div><div class="q-card"><div class="q-num">Q01</div><div class="q-text"><ruby>制服<rt>せいふく</rt></ruby>はきれいにしてください。</div><div class="q-rom">Seifuku wa kirei ni shite kudasai.</div><div class="tf-row" id="tfr0">
+      <button class="tf-btn" onclick="tfAns(this,&#39;c&#39;,0,0)">○ はい<span class="rom">hai</span></button>
+      <button class="tf-btn" onclick="tfAns(this,&#39;w&#39;,0,0)">✕ いいえ<span class="rom">iie</span></button>
+    </div><div class="feedback" id="fbtf0"></div></div><div class="q-card"><div class="q-num">Q02</div><div class="q-text">サンダルをはいてもいいです。</div><div class="q-rom">Sandaru wo haite mo ii desu.</div><div class="tf-row" id="tfr1">
+      <button class="tf-btn" onclick="tfAns(this,&#39;w&#39;,1,0)">○ はい<span class="rom">hai</span></button>
+      <button class="tf-btn" onclick="tfAns(this,&#39;c&#39;,1,0)">✕ いいえ<span class="rom">iie</span></button>
+    </div><div class="feedback" id="fbtf1"></div></div><div class="q-card"><div class="q-num">Q03</div><div class="q-text"><ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いときは、<ruby>結<rt>むす</rt></ruby>んでください。</div><div class="q-rom">Kami ga nagai toki wa, musunde kudasai.</div><div class="tf-row" id="tfr2">
+      <button class="tf-btn" onclick="tfAns(this,&#39;c&#39;,2,0)">○ はい<span class="rom">hai</span></button>
+      <button class="tf-btn" onclick="tfAns(this,&#39;w&#39;,2,0)">✕ いいえ<span class="rom">iie</span></button>
+    </div><div class="feedback" id="fbtf2"></div></div><div class="q-card"><div class="q-num">Q04</div><div class="q-text"><ruby>料理<rt>りょうり</rt></ruby>するとき、ネックレスをしてもいいです。</div><div class="q-rom">Ryouri suru toki, nekkuresu wo shite mo ii desu.</div><div class="tf-row" id="tfr3">
+      <button class="tf-btn" onclick="tfAns(this,&#39;w&#39;,3,0)">○ はい<span class="rom">hai</span></button>
+      <button class="tf-btn" onclick="tfAns(this,&#39;c&#39;,3,0)">✕ いいえ<span class="rom">iie</span></button>
+    </div><div class="feedback" id="fbtf3"></div></div><div class="q-card"><div class="q-num">Q05</div><div class="q-text"><ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いときは<ruby>前<rt>まえ</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>してください。</div><div class="q-rom">Taichou ga warui toki wa mae ni renraku shite kudasai.</div><div class="tf-row" id="tfr4">
+      <button class="tf-btn" onclick="tfAns(this,&#39;c&#39;,4,0)">○ はい<span class="rom">hai</span></button>
+      <button class="tf-btn" onclick="tfAns(this,&#39;w&#39;,4,0)">✕ いいえ<span class="rom">iie</span></button>
+    </div><div class="feedback" id="fbtf4"></div></div><button class="next-btn" id="enext0" onclick="nextSec(0)" disabled="">つぎへ →</button></div><div class="ex-sec " id="exsec1"><div class="sec-header"><span class="sec-badge">PART 2</span><span class="sec-title-text">えらんでください — Choose</span></div><div class="sec-instr">正しい答えをえらんでください。<br><em>tadashii kotae wo erande kudasai.</em><br><em class="eng">Choose the correct answer.</em></div><div class="q-card"><div class="q-num">Q01</div><div class="q-text"><ruby>爪<rt>つめ</rt></ruby>はどうしますか？</div><div class="q-rom">Tsume wa dou shimasu ka?</div><div class="mc-options" id="mco0"><button class="mc-btn" onclick="mcAns(this,false,0,1)" data-id="0">a) <ruby>長<rt>なが</rt></ruby>くしてください。<span class="rom">Nagaku shite kudasai.</span></button><button class="mc-btn" onclick="mcAns(this,true,0,1)" data-id="1">b) <ruby>短<rt>みじか</rt></ruby>く<ruby>切<rt>き</rt></ruby>ってください。<span class="rom">Mijikaku kitte kudasai.</span></button><button class="mc-btn" onclick="mcAns(this,false,0,1)" data-id="2">c) マニキュアをぬってください。<span class="rom">Manikyua wo nutte kudasai.</span></button></div><div class="feedback" id="fbmc0"></div></div><div class="q-card"><div class="q-num">Q02</div><div class="q-text">どの<ruby>髪色<rt>かみいろ</rt></ruby>はだめですか？</div><div class="q-rom">Dono kamiiro wa dame desu ka?</div><div class="mc-options" id="mco1"><button class="mc-btn" onclick="mcAns(this,false,1,1)" data-id="0">a) <ruby>黒<rt>くろ</rt></ruby>と<ruby>茶色<rt>ちゃいろ</rt></ruby><span class="rom">kuro to chairo</span></button><button class="mc-btn" onclick="mcAns(this,true,1,1)" data-id="1">b) ピンクと<ruby>緑<rt>みどり</rt></ruby>と<ruby>青<rt>あお</rt></ruby><span class="rom">pinku to midori to ao</span></button><button class="mc-btn" onclick="mcAns(this,false,1,1)" data-id="2">c) <ruby>白<rt>しろ</rt></ruby>と<ruby>金色<rt>きんいろ</rt></ruby><span class="rom">shiro to kin'iro</span></button></div><div class="feedback" id="fbmc1"></div></div><button class="next-btn" id="enext1" onclick="nextSec(1)" disabled="">つぎへ →</button></div><div class="ex-sec " id="exsec2"><div class="sec-header"><span class="sec-badge">PART 3</span><span class="sec-title-text">ことばをかいてください — Fill in</span></div><div class="sec-instr">ひらがなでかいてください。<br><em>hiragana de kaite kudasai.</em><br><em class="eng">Write in hiragana.</em></div><div class="q-card"><div class="q-num">Q01</div><div class="q-text"><ruby>制服<rt>せいふく</rt></ruby>はいつも（　　　）にしてください。</div><div class="q-rom">Seifuku wa itsumo (　) ni shite kudasai.</div><div class="hint-chips"><span class="chip" onclick="useHint(this,&#39;fi0&#39;,&#39;せいけつ&#39;)">せいけつ <span class="rom">seiketsu</span></span><span class="chip" onclick="useHint(this,&#39;fi0&#39;,&#39;きれい&#39;)">きれい <span class="rom">kirei</span></span></div><input class="blank-input" id="fi0" type="text" placeholder="ここにかいてください" oninput="this.classList.remove(&#39;selected-neutral&#39;)"><button class="check-btn" onclick="checkFill(0,2)">こたえをみる</button><div class="feedback" id="fbfi0"></div></div><div class="q-card"><div class="q-num">Q02</div><div class="q-text"><ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いときは、かならず（　　　）でください。</div><div class="q-rom">Kami ga nagai toki wa, kanarazu (　) de kudasai.</div><div class="hint-chips"><span class="chip" onclick="useHint(this,&#39;fi1&#39;,&#39;むすん&#39;)">むすん <span class="rom">musun</span></span><span class="chip" onclick="useHint(this,&#39;fi1&#39;,&#39;きって&#39;)">きって <span class="rom">kitte</span></span></div><input class="blank-input" id="fi1" type="text" placeholder="ここにかいてください" oninput="this.classList.remove(&#39;selected-neutral&#39;)"><button class="check-btn" onclick="checkFill(1,2)">こたえをみる</button><div class="feedback" id="fbfi1"></div></div><div class="q-card"><div class="q-num">Q03</div><div class="q-text">マニキュアとジェルネイルは（　　　）です。</div><div class="q-rom">Manikyua to jeru neiru wa (　) desu.</div><div class="hint-chips"><span class="chip" onclick="useHint(this,&#39;fi2&#39;,&#39;だめ&#39;)">だめ <span class="rom">dame</span></span><span class="chip" onclick="useHint(this,&#39;fi2&#39;,&#39;いい&#39;)">いい <span class="rom">ii</span></span></div><input class="blank-input" id="fi2" type="text" placeholder="ここにかいてください" oninput="this.classList.remove(&#39;selected-neutral&#39;)"><button class="check-btn" onclick="checkFill(2,2)">こたえをみる</button><div class="feedback" id="fbfi2"></div></div><button class="next-btn" id="enext2" onclick="nextSec(2)" disabled="">けっかをみる 🏆</button><div class="score-card" id="scoreCard">
+        <div class="score-emoji" id="scEmoji">🎉</div>
+        <div class="score-num" id="scNum">--</div>
+        <div class="score-lbl">Total Score</div>
+        <div class="score-msg" id="scMsg"></div>
+        <div class="score-date" id="scDate"></div>
+        <div class="score-acts">
+          <button class="btn-retry" onclick="retryEx()">🔄 もういちど</button>
+          <button class="btn-hist" onclick="toggleHist()">📊 きろく</button>
+          <button style="background:var(--accent);color:white;border:none;border-radius:10px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;" onclick="showReview()">📝 My Answers</button>
+        </div>
+      </div></div></div>
+  </div>
+</div>
+
+<!-- ════ EDITOR VIEW ════ -->
+<div class="view" id="view-editor">
+  <div class="ed-wrap">
+    <div class="ed-topbar">
+      <h3>✏️ Editor</h3>
+      <button class="btn-save" onclick="edSave()">💾 Save</button>
+      <button class="btn-apply" onclick="edApply()">▶ Apply &amp; Play</button>
+      <button style="background:#8e44ad;color:white;border:none;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;" onclick="exportHTML()">📤 Export &amp; Share</button>
+    </div>
+    <div class="info-bar">Edit questions, sections, design. Click <b>Apply &amp; Play</b> to update the exercise.</div>
+    <div class="ed-tabs">
+      <button class="ed-tab" onclick="edTab(0)">📋 Sections</button>
+      <button class="ed-tab" onclick="edTab(1)">① ○✕</button>
+      <button class="ed-tab" onclick="edTab(2)">② Choose</button>
+      <button class="ed-tab" onclick="edTab(3)">③ Fill</button>
+      <button class="ed-tab" onclick="edTab(4)">④ Match</button>
+      <button class="ed-tab active" onclick="edTab(5)">🎨 Design</button>
+      <button class="ed-tab" onclick="edTab(6)">⚙️ Settings</button>
+    </div>
+
+    <!-- SECTIONS MANAGER -->
+    <div class="ed-sec" id="edsec-0">
+      <div class="info-bar" style="margin-bottom:12px;">Add, remove, reorder sections and change their type and content.</div>
+      <div class="sec-manager" id="secManager">
+  <div class="sec-item" id="sit0">
+    <div class="sec-item-head" onclick="toggleSecBody(0)">
+      <span class="sec-drag">☰</span>
+      <span class="sec-item-label">PART 1 — ○か✕か？ — True or False?</span>
+      <span class="sec-type-badge">○✕ True/False</span>
+      <div class="sec-actions">
+        <button class="btn-sec-up" onclick="event.stopPropagation();moveSec(0,-1)" title="Move up">↑</button>
+        <button class="btn-sec-dn" onclick="event.stopPropagation();moveSec(0,1)" title="Move down">↓</button>
+        <button class="btn-sec-del" onclick="event.stopPropagation();delSec(0)">✕</button>
+      </div>
+    </div>
+    <div class="sec-item-body" id="sib0">
+      <label class="ed">Badge</label>
+      <input class="ed" id="sbadge0" value="PART 1" oninput="D.sections[0].badge=this.value">
+      <label class="ed">Title</label>
+      <input class="ed" id="stitle0" value="○か✕か？ — True or False?" oninput="D.sections[0].title=this.value">
+      <label class="ed">Instruction (Japanese)</label>
+      <textarea class="ed" id="sinstr0" rows="2" oninput="D.sections[0].instr=this.value">文を読んでください。正しいときは「○」。</textarea>
+      <label class="ed">Romaji</label>
+      <input class="ed" id="srom0" value="bun wo yonde kudasai." oninput="D.sections[0].rom=this.value">
+      <label class="ed">English</label>
+      <input class="ed" id="seng0" value="Read and press ○ or ✕." oninput="D.sections[0].eng=this.value">
+      <label class="ed" style="margin-top:12px;">Section type</label>
+      <div class="sec-type-picker">
+        <button class="type-btn active-type" onclick="setSecType(0,&#39;tf&#39;)">○✕ True/False</button><button class="type-btn " onclick="setSecType(0,&#39;mc&#39;)">Choose</button><button class="type-btn " onclick="setSecType(0,&#39;fill&#39;)">Fill in blank</button><button class="type-btn " onclick="setSecType(0,&#39;match&#39;)">Matching</button>
+      </div>
+    </div>
+  </div>
+  <div class="sec-item" id="sit1">
+    <div class="sec-item-head" onclick="toggleSecBody(1)">
+      <span class="sec-drag">☰</span>
+      <span class="sec-item-label">PART 2 — えらんでください — Choose</span>
+      <span class="sec-type-badge">Choose</span>
+      <div class="sec-actions">
+        <button class="btn-sec-up" onclick="event.stopPropagation();moveSec(1,-1)" title="Move up">↑</button>
+        <button class="btn-sec-dn" onclick="event.stopPropagation();moveSec(1,1)" title="Move down">↓</button>
+        <button class="btn-sec-del" onclick="event.stopPropagation();delSec(1)">✕</button>
+      </div>
+    </div>
+    <div class="sec-item-body" id="sib1">
+      <label class="ed">Badge</label>
+      <input class="ed" id="sbadge1" value="PART 2" oninput="D.sections[1].badge=this.value">
+      <label class="ed">Title</label>
+      <input class="ed" id="stitle1" value="えらんでください — Choose" oninput="D.sections[1].title=this.value">
+      <label class="ed">Instruction (Japanese)</label>
+      <textarea class="ed" id="sinstr1" rows="2" oninput="D.sections[1].instr=this.value">正しい答えをえらんでください。</textarea>
+      <label class="ed">Romaji</label>
+      <input class="ed" id="srom1" value="tadashii kotae wo erande kudasai." oninput="D.sections[1].rom=this.value">
+      <label class="ed">English</label>
+      <input class="ed" id="seng1" value="Choose the correct answer." oninput="D.sections[1].eng=this.value">
+      <label class="ed" style="margin-top:12px;">Section type</label>
+      <div class="sec-type-picker">
+        <button class="type-btn " onclick="setSecType(1,&#39;tf&#39;)">○✕ True/False</button><button class="type-btn active-type" onclick="setSecType(1,&#39;mc&#39;)">Choose</button><button class="type-btn " onclick="setSecType(1,&#39;fill&#39;)">Fill in blank</button><button class="type-btn " onclick="setSecType(1,&#39;match&#39;)">Matching</button>
+      </div>
+    </div>
+  </div>
+  <div class="sec-item" id="sit2">
+    <div class="sec-item-head" onclick="toggleSecBody(2)">
+      <span class="sec-drag">☰</span>
+      <span class="sec-item-label">PART 3 — ことばをかいてください — Fill in</span>
+      <span class="sec-type-badge">Fill in blank</span>
+      <div class="sec-actions">
+        <button class="btn-sec-up" onclick="event.stopPropagation();moveSec(2,-1)" title="Move up">↑</button>
+        <button class="btn-sec-dn" onclick="event.stopPropagation();moveSec(2,1)" title="Move down">↓</button>
+        <button class="btn-sec-del" onclick="event.stopPropagation();delSec(2)">✕</button>
+      </div>
+    </div>
+    <div class="sec-item-body" id="sib2">
+      <label class="ed">Badge</label>
+      <input class="ed" id="sbadge2" value="PART 3" oninput="D.sections[2].badge=this.value">
+      <label class="ed">Title</label>
+      <input class="ed" id="stitle2" value="ことばをかいてください — Fill in" oninput="D.sections[2].title=this.value">
+      <label class="ed">Instruction (Japanese)</label>
+      <textarea class="ed" id="sinstr2" rows="2" oninput="D.sections[2].instr=this.value">ひらがなでかいてください。</textarea>
+      <label class="ed">Romaji</label>
+      <input class="ed" id="srom2" value="hiragana de kaite kudasai." oninput="D.sections[2].rom=this.value">
+      <label class="ed">English</label>
+      <input class="ed" id="seng2" value="Write in hiragana." oninput="D.sections[2].eng=this.value">
+      <label class="ed" style="margin-top:12px;">Section type</label>
+      <div class="sec-type-picker">
+        <button class="type-btn " onclick="setSecType(2,&#39;tf&#39;)">○✕ True/False</button><button class="type-btn " onclick="setSecType(2,&#39;mc&#39;)">Choose</button><button class="type-btn active-type" onclick="setSecType(2,&#39;fill&#39;)">Fill in blank</button><button class="type-btn " onclick="setSecType(2,&#39;match&#39;)">Matching</button>
+      </div>
+    </div>
+  </div></div>
+      <div class="add-sec-bar" style="margin-top:12px;">
+        <button class="btn-add-sec" onclick="addSection(&#39;tf&#39;)">+ ○✕ True/False</button>
+        <button class="btn-add-sec" onclick="addSection(&#39;mc&#39;)">+ Choose</button>
+        <button class="btn-add-sec" onclick="addSection(&#39;fill&#39;)">+ Fill in blank</button>
+        <button class="btn-add-sec" onclick="addSection(&#39;match&#39;)">+ Matching</button>
+      </div>
+    </div>
+
+    <!-- TF EDITOR -->
+    <div class="ed-sec" id="edsec-1"><div id="edTfList">
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q1</span><button class="btn-rm" onclick="rmTF(0)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="etfja0">&lt;ruby&gt;制服&lt;rt&gt;せいふく&lt;/rt&gt;&lt;/ruby&gt;はきれいにしてください。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfsr0" checked="" onchange="D.tf[0].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfse0" checked="" onchange="D.tf[0].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="etfrom0" value="Seifuku wa kirei ni shite kudasai.">
+    <label class="ed">English</label><input class="ed" id="etfeng0" value="Keep the uniform clean.">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iw8thez6jnma5">
+    <img class="img-prev " id="ip_iw8thez6jnma5" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw8thez6jnma5&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw8thez6jnma5" style="display:none" onclick="rmImg(&#39;iw8thez6jnma5&#39;,&#39;tf.0.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw8thez6jnma5">No image</span>
+    </div>
+    <input type="file" id="if_iw8thez6jnma5" accept="image/*" onchange="handleImg(event,&#39;iw8thez6jnma5&#39;,&#39;tf.0.img&#39;)">
+  </div>
+    <label class="ed">Answer</label>
+    <div class="tf-answers">
+      <button class="tf-ed-btn sel" onclick="setTFAns(0,true)">○ はい</button>
+      <button class="tf-ed-btn " onclick="setTFAns(0,false)">✕ いいえ</button>
+    </div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q2</span><button class="btn-rm" onclick="rmTF(1)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="etfja1">サンダルをはいてもいいです。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfsr1" checked="" onchange="D.tf[1].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfse1" checked="" onchange="D.tf[1].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="etfrom1" value="Sandaru wo haite mo ii desu.">
+    <label class="ed">English</label><input class="ed" id="etfeng1" value="Sandals are OK.">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iwsombg7t6dao">
+    <img class="img-prev " id="ip_iwsombg7t6dao" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwsombg7t6dao&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwsombg7t6dao" style="display:none" onclick="rmImg(&#39;iwsombg7t6dao&#39;,&#39;tf.1.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwsombg7t6dao">No image</span>
+    </div>
+    <input type="file" id="if_iwsombg7t6dao" accept="image/*" onchange="handleImg(event,&#39;iwsombg7t6dao&#39;,&#39;tf.1.img&#39;)">
+  </div>
+    <label class="ed">Answer</label>
+    <div class="tf-answers">
+      <button class="tf-ed-btn " onclick="setTFAns(1,true)">○ はい</button>
+      <button class="tf-ed-btn sel" onclick="setTFAns(1,false)">✕ いいえ</button>
+    </div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q3</span><button class="btn-rm" onclick="rmTF(2)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="etfja2">&lt;ruby&gt;髪&lt;rt&gt;かみ&lt;/rt&gt;&lt;/ruby&gt;が&lt;ruby&gt;長&lt;rt&gt;なが&lt;/rt&gt;&lt;/ruby&gt;いときは、&lt;ruby&gt;結&lt;rt&gt;むす&lt;/rt&gt;&lt;/ruby&gt;んでください。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfsr2" checked="" onchange="D.tf[2].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfse2" checked="" onchange="D.tf[2].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="etfrom2" value="Kami ga nagai toki wa, musunde kudasai.">
+    <label class="ed">English</label><input class="ed" id="etfeng2" value="Tie long hair.">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iw6s22m9kmmkh">
+    <img class="img-prev " id="ip_iw6s22m9kmmkh" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw6s22m9kmmkh&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw6s22m9kmmkh" style="display:none" onclick="rmImg(&#39;iw6s22m9kmmkh&#39;,&#39;tf.2.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw6s22m9kmmkh">No image</span>
+    </div>
+    <input type="file" id="if_iw6s22m9kmmkh" accept="image/*" onchange="handleImg(event,&#39;iw6s22m9kmmkh&#39;,&#39;tf.2.img&#39;)">
+  </div>
+    <label class="ed">Answer</label>
+    <div class="tf-answers">
+      <button class="tf-ed-btn sel" onclick="setTFAns(2,true)">○ はい</button>
+      <button class="tf-ed-btn " onclick="setTFAns(2,false)">✕ いいえ</button>
+    </div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q4</span><button class="btn-rm" onclick="rmTF(3)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="etfja3">&lt;ruby&gt;料理&lt;rt&gt;りょうり&lt;/rt&gt;&lt;/ruby&gt;するとき、ネックレスをしてもいいです。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfsr3" checked="" onchange="D.tf[3].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfse3" checked="" onchange="D.tf[3].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="etfrom3" value="Ryouri suru toki, nekkuresu wo shite mo ii desu.">
+    <label class="ed">English</label><input class="ed" id="etfeng3" value="Necklaces OK when cooking.">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iw0ic78bcq9mn">
+    <img class="img-prev " id="ip_iw0ic78bcq9mn" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw0ic78bcq9mn&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw0ic78bcq9mn" style="display:none" onclick="rmImg(&#39;iw0ic78bcq9mn&#39;,&#39;tf.3.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw0ic78bcq9mn">No image</span>
+    </div>
+    <input type="file" id="if_iw0ic78bcq9mn" accept="image/*" onchange="handleImg(event,&#39;iw0ic78bcq9mn&#39;,&#39;tf.3.img&#39;)">
+  </div>
+    <label class="ed">Answer</label>
+    <div class="tf-answers">
+      <button class="tf-ed-btn " onclick="setTFAns(3,true)">○ はい</button>
+      <button class="tf-ed-btn sel" onclick="setTFAns(3,false)">✕ いいえ</button>
+    </div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q5</span><button class="btn-rm" onclick="rmTF(4)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="etfja4">&lt;ruby&gt;体調&lt;rt&gt;たいちょう&lt;/rt&gt;&lt;/ruby&gt;が&lt;ruby&gt;悪&lt;rt&gt;わる&lt;/rt&gt;&lt;/ruby&gt;いときは&lt;ruby&gt;前&lt;rt&gt;まえ&lt;/rt&gt;&lt;/ruby&gt;に&lt;ruby&gt;連絡&lt;rt&gt;れんらく&lt;/rt&gt;&lt;/ruby&gt;してください。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfsr4" checked="" onchange="D.tf[4].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="etfse4" checked="" onchange="D.tf[4].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="etfrom4" value="Taichou ga warui toki wa mae ni renraku shite kudasai.">
+    <label class="ed">English</label><input class="ed" id="etfeng4" value="Contact us when unwell.">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iwbqursr6oyvo">
+    <img class="img-prev " id="ip_iwbqursr6oyvo" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwbqursr6oyvo&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwbqursr6oyvo" style="display:none" onclick="rmImg(&#39;iwbqursr6oyvo&#39;,&#39;tf.4.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwbqursr6oyvo">No image</span>
+    </div>
+    <input type="file" id="if_iwbqursr6oyvo" accept="image/*" onchange="handleImg(event,&#39;iwbqursr6oyvo&#39;,&#39;tf.4.img&#39;)">
+  </div>
+    <label class="ed">Answer</label>
+    <div class="tf-answers">
+      <button class="tf-ed-btn sel" onclick="setTFAns(4,true)">○ はい</button>
+      <button class="tf-ed-btn " onclick="setTFAns(4,false)">✕ いいえ</button>
+    </div>
+  </div></div><button class="btn-add-q" onclick="edAddTF()">+ Add question</button></div>
+    <!-- MC EDITOR -->
+    <div class="ed-sec" id="edsec-2"><div id="edMcList">
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q1</span><button class="btn-rm" onclick="rmMC(0)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="emcja0">&lt;ruby&gt;爪&lt;rt&gt;つめ&lt;/rt&gt;&lt;/ruby&gt;はどうしますか？</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="emcsr0" checked="" onchange="D.mc[0].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="emcse0" onchange="D.mc[0].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="emcrom0" value="Tsume wa dou shimasu ka?">
+    <label class="ed">English</label><input class="ed" id="emceng0" value="What do you do with nails?">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Question image</label>
+  <div class="img-box" id="ib_iwslr4x08h8v">
+    <img class="img-prev " id="ip_iwslr4x08h8v" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwslr4x08h8v&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwslr4x08h8v" style="display:none" onclick="rmImg(&#39;iwslr4x08h8v&#39;,&#39;mc.0.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwslr4x08h8v">No image</span>
+    </div>
+    <input type="file" id="if_iwslr4x08h8v" accept="image/*" onchange="handleImg(event,&#39;iwslr4x08h8v&#39;,&#39;mc.0.img&#39;)">
+  </div>
+    <label class="ed" style="margin-top:12px;">Options <small>(✓=correct)</small></label>
+    <div class="opts-list">
+      
+      <div class="opt-row">
+        <span class="opt-lbl">a)</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja0_0" value="&lt;ruby&gt;長&lt;rt&gt;なが&lt;/rt&gt;&lt;/ruby&gt;くしてください。">
+          <input class="ed" id="eoptrom0_0" value="Nagaku shite kudasai." placeholder="romaji" style="font-size:11px;">
+          
+  <label class="ed" style="margin-top:8px;">🖼 Option image</label>
+  <div class="img-box" id="ib_iwdrursgat7qq">
+    <img class="img-prev " id="ip_iwdrursgat7qq" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwdrursgat7qq&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwdrursgat7qq" style="display:none" onclick="rmImg(&#39;iwdrursgat7qq&#39;,&#39;mc.0.options.0.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwdrursgat7qq">No image</span>
+    </div>
+    <input type="file" id="if_iwdrursgat7qq" accept="image/*" onchange="handleImg(event,&#39;iwdrursgat7qq&#39;,&#39;mc.0.options.0.img&#39;)">
+  </div>
+        </div>
+        <button class="opt-cor " onclick="togOpt(0,0)">✓</button>
+        <button class="btn-del" onclick="rmOpt(0,0)">✕</button>
+      </div>
+      <div class="opt-row">
+        <span class="opt-lbl">b)</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja0_1" value="&lt;ruby&gt;短&lt;rt&gt;みじか&lt;/rt&gt;&lt;/ruby&gt;く&lt;ruby&gt;切&lt;rt&gt;き&lt;/rt&gt;&lt;/ruby&gt;ってください。">
+          <input class="ed" id="eoptrom0_1" value="Mijikaku kitte kudasai." placeholder="romaji" style="font-size:11px;">
+          
+  <label class="ed" style="margin-top:8px;">🖼 Option image</label>
+  <div class="img-box" id="ib_iwe4ecxdj0ihr">
+    <img class="img-prev " id="ip_iwe4ecxdj0ihr" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwe4ecxdj0ihr&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwe4ecxdj0ihr" style="display:none" onclick="rmImg(&#39;iwe4ecxdj0ihr&#39;,&#39;mc.0.options.1.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwe4ecxdj0ihr">No image</span>
+    </div>
+    <input type="file" id="if_iwe4ecxdj0ihr" accept="image/*" onchange="handleImg(event,&#39;iwe4ecxdj0ihr&#39;,&#39;mc.0.options.1.img&#39;)">
+  </div>
+        </div>
+        <button class="opt-cor yes" onclick="togOpt(0,1)">✓</button>
+        <button class="btn-del" onclick="rmOpt(0,1)">✕</button>
+      </div>
+      <div class="opt-row">
+        <span class="opt-lbl">c)</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja0_2" value="マニキュアをぬってください。">
+          <input class="ed" id="eoptrom0_2" value="Manikyua wo nutte kudasai." placeholder="romaji" style="font-size:11px;">
+          
+  <label class="ed" style="margin-top:8px;">🖼 Option image</label>
+  <div class="img-box" id="ib_iw1colyw0diij">
+    <img class="img-prev " id="ip_iw1colyw0diij" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw1colyw0diij&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw1colyw0diij" style="display:none" onclick="rmImg(&#39;iw1colyw0diij&#39;,&#39;mc.0.options.2.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw1colyw0diij">No image</span>
+    </div>
+    <input type="file" id="if_iw1colyw0diij" accept="image/*" onchange="handleImg(event,&#39;iw1colyw0diij&#39;,&#39;mc.0.options.2.img&#39;)">
+  </div>
+        </div>
+        <button class="opt-cor " onclick="togOpt(0,2)">✓</button>
+        <button class="btn-del" onclick="rmOpt(0,2)">✕</button>
+      </div>
+    </div>
+    <button class="btn-add-item" onclick="addOpt(0)">+ option</button>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q2</span><button class="btn-rm" onclick="rmMC(1)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="emcja1">どの&lt;ruby&gt;髪色&lt;rt&gt;かみいろ&lt;/rt&gt;&lt;/ruby&gt;はだめですか？</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="emcsr1" checked="" onchange="D.mc[1].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="emcse1" onchange="D.mc[1].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="emcrom1" value="Dono kamiiro wa dame desu ka?">
+    <label class="ed">English</label><input class="ed" id="emceng1" value="Which hair colors are not allowed?">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Question image</label>
+  <div class="img-box" id="ib_iwh7019ca6eqh">
+    <img class="img-prev " id="ip_iwh7019ca6eqh" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwh7019ca6eqh&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwh7019ca6eqh" style="display:none" onclick="rmImg(&#39;iwh7019ca6eqh&#39;,&#39;mc.1.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwh7019ca6eqh">No image</span>
+    </div>
+    <input type="file" id="if_iwh7019ca6eqh" accept="image/*" onchange="handleImg(event,&#39;iwh7019ca6eqh&#39;,&#39;mc.1.img&#39;)">
+  </div>
+    <label class="ed" style="margin-top:12px;">Options <small>(✓=correct)</small></label>
+    <div class="opts-list">
+      
+      <div class="opt-row">
+        <span class="opt-lbl">a)</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja1_0" value="&lt;ruby&gt;黒&lt;rt&gt;くろ&lt;/rt&gt;&lt;/ruby&gt;と&lt;ruby&gt;茶色&lt;rt&gt;ちゃいろ&lt;/rt&gt;&lt;/ruby&gt;">
+          <input class="ed" id="eoptrom1_0" value="kuro to chairo" placeholder="romaji" style="font-size:11px;">
+          
+  <label class="ed" style="margin-top:8px;">🖼 Option image</label>
+  <div class="img-box" id="ib_iwre2c817jnw">
+    <img class="img-prev " id="ip_iwre2c817jnw" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwre2c817jnw&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwre2c817jnw" style="display:none" onclick="rmImg(&#39;iwre2c817jnw&#39;,&#39;mc.1.options.0.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwre2c817jnw">No image</span>
+    </div>
+    <input type="file" id="if_iwre2c817jnw" accept="image/*" onchange="handleImg(event,&#39;iwre2c817jnw&#39;,&#39;mc.1.options.0.img&#39;)">
+  </div>
+        </div>
+        <button class="opt-cor " onclick="togOpt(1,0)">✓</button>
+        <button class="btn-del" onclick="rmOpt(1,0)">✕</button>
+      </div>
+      <div class="opt-row">
+        <span class="opt-lbl">b)</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja1_1" value="ピンクと&lt;ruby&gt;緑&lt;rt&gt;みどり&lt;/rt&gt;&lt;/ruby&gt;と&lt;ruby&gt;青&lt;rt&gt;あお&lt;/rt&gt;&lt;/ruby&gt;">
+          <input class="ed" id="eoptrom1_1" value="pinku to midori to ao" placeholder="romaji" style="font-size:11px;">
+          
+  <label class="ed" style="margin-top:8px;">🖼 Option image</label>
+  <div class="img-box" id="ib_iw9xhdnaureb">
+    <img class="img-prev " id="ip_iw9xhdnaureb" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw9xhdnaureb&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw9xhdnaureb" style="display:none" onclick="rmImg(&#39;iw9xhdnaureb&#39;,&#39;mc.1.options.1.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw9xhdnaureb">No image</span>
+    </div>
+    <input type="file" id="if_iw9xhdnaureb" accept="image/*" onchange="handleImg(event,&#39;iw9xhdnaureb&#39;,&#39;mc.1.options.1.img&#39;)">
+  </div>
+        </div>
+        <button class="opt-cor yes" onclick="togOpt(1,1)">✓</button>
+        <button class="btn-del" onclick="rmOpt(1,1)">✕</button>
+      </div>
+      <div class="opt-row">
+        <span class="opt-lbl">c)</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja1_2" value="&lt;ruby&gt;白&lt;rt&gt;しろ&lt;/rt&gt;&lt;/ruby&gt;と&lt;ruby&gt;金色&lt;rt&gt;きんいろ&lt;/rt&gt;&lt;/ruby&gt;">
+          <input class="ed" id="eoptrom1_2" value="shiro to kin&#39;iro" placeholder="romaji" style="font-size:11px;">
+          
+  <label class="ed" style="margin-top:8px;">🖼 Option image</label>
+  <div class="img-box" id="ib_iw934hbc6keh8">
+    <img class="img-prev " id="ip_iw934hbc6keh8" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw934hbc6keh8&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw934hbc6keh8" style="display:none" onclick="rmImg(&#39;iw934hbc6keh8&#39;,&#39;mc.1.options.2.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw934hbc6keh8">No image</span>
+    </div>
+    <input type="file" id="if_iw934hbc6keh8" accept="image/*" onchange="handleImg(event,&#39;iw934hbc6keh8&#39;,&#39;mc.1.options.2.img&#39;)">
+  </div>
+        </div>
+        <button class="opt-cor " onclick="togOpt(1,2)">✓</button>
+        <button class="btn-del" onclick="rmOpt(1,2)">✕</button>
+      </div>
+    </div>
+    <button class="btn-add-item" onclick="addOpt(1)">+ option</button>
+  </div></div><button class="btn-add-q" onclick="edAddMC()">+ Add question</button></div>
+    <!-- FILL EDITOR -->
+    <div class="ed-sec" id="edsec-3"><div id="edFillList">
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q1</span><button class="btn-rm" onclick="rmFill(0)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="efja0">&lt;ruby&gt;制服&lt;rt&gt;せいふく&lt;/rt&gt;&lt;/ruby&gt;はいつも（　　　）にしてください。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="efsr0" checked="" onchange="D.fill[0].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="efse0" onchange="D.fill[0].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="efrom0" value="Seifuku wa itsumo (　) ni shite kudasai.">
+    <label class="ed">English</label><input class="ed" id="efeng0" value="Keep uniform always (　).">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iw9z8516annuv">
+    <img class="img-prev " id="ip_iw9z8516annuv" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw9z8516annuv&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw9z8516annuv" style="display:none" onclick="rmImg(&#39;iw9z8516annuv&#39;,&#39;fill.0.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw9z8516annuv">No image</span>
+    </div>
+    <input type="file" id="if_iw9z8516annuv" accept="image/*" onchange="handleImg(event,&#39;iw9z8516annuv&#39;,&#39;fill.0.img&#39;)">
+  </div>
+    <label class="ed">Hints</label>
+    <div class="fill-hints"><div class="hint-row"><input class="ed" id="ehjа0_0" value="せいけつ" placeholder="ひらがな"><input class="ed" id="ehrom0_0" value="seiketsu" placeholder="romaji"><button class="btn-del" onclick="rmHint(0,0)">✕</button></div><div class="hint-row"><input class="ed" id="ehjа0_1" value="きれい" placeholder="ひらがな"><input class="ed" id="ehrom0_1" value="kirei" placeholder="romaji"><button class="btn-del" onclick="rmHint(0,1)">✕</button></div></div>
+    <button class="btn-add-item" onclick="addHint(0)">+ hint</button>
+    <label class="ed">Accepted answers</label>
+    <div class="ans-list"><div class="ans-row"><input class="ed" id="eans0_0" value="せいけつ"><button class="btn-del" onclick="rmAns(0,0)">✕</button></div><div class="ans-row"><input class="ed" id="eans0_1" value="きれい"><button class="btn-del" onclick="rmAns(0,1)">✕</button></div></div>
+    <button class="btn-add-item" onclick="addAns(0)">+ answer</button>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q2</span><button class="btn-rm" onclick="rmFill(1)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="efja1">&lt;ruby&gt;髪&lt;rt&gt;かみ&lt;/rt&gt;&lt;/ruby&gt;が&lt;ruby&gt;長&lt;rt&gt;なが&lt;/rt&gt;&lt;/ruby&gt;いときは、かならず（　　　）でください。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="efsr1" checked="" onchange="D.fill[1].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="efse1" onchange="D.fill[1].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="efrom1" value="Kami ga nagai toki wa, kanarazu (　) de kudasai.">
+    <label class="ed">English</label><input class="ed" id="efeng1" value="When long, please (　) hair.">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iwr3vvmjbg0w">
+    <img class="img-prev " id="ip_iwr3vvmjbg0w" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwr3vvmjbg0w&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwr3vvmjbg0w" style="display:none" onclick="rmImg(&#39;iwr3vvmjbg0w&#39;,&#39;fill.1.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwr3vvmjbg0w">No image</span>
+    </div>
+    <input type="file" id="if_iwr3vvmjbg0w" accept="image/*" onchange="handleImg(event,&#39;iwr3vvmjbg0w&#39;,&#39;fill.1.img&#39;)">
+  </div>
+    <label class="ed">Hints</label>
+    <div class="fill-hints"><div class="hint-row"><input class="ed" id="ehjа1_0" value="むすん" placeholder="ひらがな"><input class="ed" id="ehrom1_0" value="musun" placeholder="romaji"><button class="btn-del" onclick="rmHint(1,0)">✕</button></div><div class="hint-row"><input class="ed" id="ehjа1_1" value="きって" placeholder="ひらがな"><input class="ed" id="ehrom1_1" value="kitte" placeholder="romaji"><button class="btn-del" onclick="rmHint(1,1)">✕</button></div></div>
+    <button class="btn-add-item" onclick="addHint(1)">+ hint</button>
+    <label class="ed">Accepted answers</label>
+    <div class="ans-list"><div class="ans-row"><input class="ed" id="eans1_0" value="むすん"><button class="btn-del" onclick="rmAns(1,0)">✕</button></div></div>
+    <button class="btn-add-item" onclick="addAns(1)">+ answer</button>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Q3</span><button class="btn-rm" onclick="rmFill(2)">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="efja2">マニキュアとジェルネイルは（　　　）です。</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="efsr2" checked="" onchange="D.fill[2].showRom=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> Romaji</div>
+      <div class="q-tog-item"><label class="mini-tog"><input type="checkbox" id="efse2" onchange="D.fill[2].showEng=this.checked"><span class="mini-track"></span><span class="mini-thumb"></span></label> English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="efrom2" value="Manikyua to jeru neiru wa (　) desu.">
+    <label class="ed">English</label><input class="ed" id="efeng2" value="Nail polish is (　).">
+    
+  <label class="ed" style="margin-top:8px;">🖼 Image</label>
+  <div class="img-box" id="ib_iwiccqjwebex">
+    <img class="img-prev " id="ip_iwiccqjwebex" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwiccqjwebex&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwiccqjwebex" style="display:none" onclick="rmImg(&#39;iwiccqjwebex&#39;,&#39;fill.2.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwiccqjwebex">No image</span>
+    </div>
+    <input type="file" id="if_iwiccqjwebex" accept="image/*" onchange="handleImg(event,&#39;iwiccqjwebex&#39;,&#39;fill.2.img&#39;)">
+  </div>
+    <label class="ed">Hints</label>
+    <div class="fill-hints"><div class="hint-row"><input class="ed" id="ehjа2_0" value="だめ" placeholder="ひらがな"><input class="ed" id="ehrom2_0" value="dame" placeholder="romaji"><button class="btn-del" onclick="rmHint(2,0)">✕</button></div><div class="hint-row"><input class="ed" id="ehjа2_1" value="いい" placeholder="ひらがな"><input class="ed" id="ehrom2_1" value="ii" placeholder="romaji"><button class="btn-del" onclick="rmHint(2,1)">✕</button></div></div>
+    <button class="btn-add-item" onclick="addHint(2)">+ hint</button>
+    <label class="ed">Accepted answers</label>
+    <div class="ans-list"><div class="ans-row"><input class="ed" id="eans2_0" value="だめ"><button class="btn-del" onclick="rmAns(2,0)">✕</button></div></div>
+    <button class="btn-add-item" onclick="addAns(2)">+ answer</button>
+  </div></div><button class="btn-add-q" onclick="edAddFill()">+ Add question</button></div>
+    <!-- MATCH EDITOR -->
+    <div class="ed-sec" id="edsec-4"><div id="edMatchList">
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Pair 1</span><button class="btn-rm" onclick="rmMatch(0)">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">JP</span><input class="ed" id="emja0" value="&lt;ruby&gt;制服&lt;rt&gt;せいふく&lt;/rt&gt;&lt;/ruby&gt;"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">RM</span><input class="ed" id="emrom0" value="seifuku"></div>
+    
+  <label class="ed" style="margin-top:8px;">🖼 Left image</label>
+  <div class="img-box" id="ib_iwofq952heoxm">
+    <img class="img-prev " id="ip_iwofq952heoxm" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwofq952heoxm&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwofq952heoxm" style="display:none" onclick="rmImg(&#39;iwofq952heoxm&#39;,&#39;match.0.left.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwofq952heoxm">No image</span>
+    </div>
+    <input type="file" id="if_iwofq952heoxm" accept="image/*" onchange="handleImg(event,&#39;iwofq952heoxm&#39;,&#39;match.0.left.img&#39;)">
+  </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">EN</span><input class="ed" id="emen0" value="Uniform"></div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Pair 2</span><button class="btn-rm" onclick="rmMatch(1)">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">JP</span><input class="ed" id="emja1" value="&lt;ruby&gt;清潔&lt;rt&gt;せいけつ&lt;/rt&gt;&lt;/ruby&gt;"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">RM</span><input class="ed" id="emrom1" value="seiketsu"></div>
+    
+  <label class="ed" style="margin-top:8px;">🖼 Left image</label>
+  <div class="img-box" id="ib_iw2k3mcrwaami">
+    <img class="img-prev " id="ip_iw2k3mcrwaami" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw2k3mcrwaami&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw2k3mcrwaami" style="display:none" onclick="rmImg(&#39;iw2k3mcrwaami&#39;,&#39;match.1.left.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw2k3mcrwaami">No image</span>
+    </div>
+    <input type="file" id="if_iw2k3mcrwaami" accept="image/*" onchange="handleImg(event,&#39;iw2k3mcrwaami&#39;,&#39;match.1.left.img&#39;)">
+  </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">EN</span><input class="ed" id="emen1" value="Clean"></div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Pair 3</span><button class="btn-rm" onclick="rmMatch(2)">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">JP</span><input class="ed" id="emja2" value="&lt;ruby&gt;爪&lt;rt&gt;つめ&lt;/rt&gt;&lt;/ruby&gt;"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">RM</span><input class="ed" id="emrom2" value="tsume"></div>
+    
+  <label class="ed" style="margin-top:8px;">🖼 Left image</label>
+  <div class="img-box" id="ib_iwiuuu1475wqq">
+    <img class="img-prev " id="ip_iwiuuu1475wqq" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwiuuu1475wqq&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwiuuu1475wqq" style="display:none" onclick="rmImg(&#39;iwiuuu1475wqq&#39;,&#39;match.2.left.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwiuuu1475wqq">No image</span>
+    </div>
+    <input type="file" id="if_iwiuuu1475wqq" accept="image/*" onchange="handleImg(event,&#39;iwiuuu1475wqq&#39;,&#39;match.2.left.img&#39;)">
+  </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">EN</span><input class="ed" id="emen2" value="Nails"></div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Pair 4</span><button class="btn-rm" onclick="rmMatch(3)">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">JP</span><input class="ed" id="emja3" value="&lt;ruby&gt;連絡&lt;rt&gt;れんらく&lt;/rt&gt;&lt;/ruby&gt;"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">RM</span><input class="ed" id="emrom3" value="renraku"></div>
+    
+  <label class="ed" style="margin-top:8px;">🖼 Left image</label>
+  <div class="img-box" id="ib_iw50ous7i47b3">
+    <img class="img-prev " id="ip_iw50ous7i47b3" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iw50ous7i47b3&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iw50ous7i47b3" style="display:none" onclick="rmImg(&#39;iw50ous7i47b3&#39;,&#39;match.3.left.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iw50ous7i47b3">No image</span>
+    </div>
+    <input type="file" id="if_iw50ous7i47b3" accept="image/*" onchange="handleImg(event,&#39;iw50ous7i47b3&#39;,&#39;match.3.left.img&#39;)">
+  </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">EN</span><input class="ed" id="emen3" value="Contact"></div>
+  </div>
+  <div class="ed-card" style="border-radius: 14px;">
+    <div class="ed-q-head"><span class="ed-q-num">Pair 5</span><button class="btn-rm" onclick="rmMatch(4)">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">JP</span><input class="ed" id="emja4" value="&lt;ruby&gt;消毒&lt;rt&gt;しょうどく&lt;/rt&gt;&lt;/ruby&gt;"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">RM</span><input class="ed" id="emrom4" value="shoudoku"></div>
+    
+  <label class="ed" style="margin-top:8px;">🖼 Left image</label>
+  <div class="img-box" id="ib_iwedjjv4d3y6w">
+    <img class="img-prev " id="ip_iwedjjv4d3y6w" src="https://irodori-52d66e.netlify.app/">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById(&#39;if_iwedjjv4d3y6w&#39;).click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_iwedjjv4d3y6w" style="display:none" onclick="rmImg(&#39;iwedjjv4d3y6w&#39;,&#39;match.4.left.img&#39;)">✕</button>
+      <span class="img-stat" id="is_iwedjjv4d3y6w">No image</span>
+    </div>
+    <input type="file" id="if_iwedjjv4d3y6w" accept="image/*" onchange="handleImg(event,&#39;iwedjjv4d3y6w&#39;,&#39;match.4.left.img&#39;)">
+  </div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">EN</span><input class="ed" id="emen4" value="Disinfect"></div>
+  </div></div><button class="btn-add-q" onclick="edAddMatch()">+ Add pair</button></div>
+
+    <!-- DESIGN -->
+    <div class="ed-sec active" id="edsec-5">
+      <div class="ed-card" style="border-radius: 14px;"><div style="font-size:14px;font-weight:700;margin-bottom:12px;">🎨 Theme Presets</div><div class="theme-grid" id="themeGrid"><button class="theme-btn" onclick="applyTheme(0)">🍊 Original</button><button class="theme-btn" onclick="applyTheme(1)">🌊 Ocean</button><button class="theme-btn" onclick="applyTheme(2)">🌿 Forest</button><button class="theme-btn" onclick="applyTheme(3)">🌸 Sakura</button><button class="theme-btn" onclick="applyTheme(4)">🌙 Dark</button><button class="theme-btn" onclick="applyTheme(5)">☀️ Sand</button></div></div>
+      <div class="ed-card" style="border-radius: 14px;"><div style="font-size:14px;font-weight:700;margin-bottom:12px;">🖌 Colors</div><div id="colorCtrls">
+  <div class="color-row-item">
+    <input type="color" id="dc-primary" value="#d4603a" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Primary</div><div class="color-var">--primary</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-primary&#39;,&#39;#d4603a&#39;,&#39;--primary&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-pl" value="#f5e0d6" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Primary light</div><div class="color-var">--primary-light</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-pl&#39;,&#39;#f5e0d6&#39;,&#39;--primary-light&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-accent" value="#3a7ca5" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Accent</div><div class="color-var">--accent</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-accent&#39;,&#39;#3a7ca5&#39;,&#39;--accent&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-al" value="#deeef8" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Accent light</div><div class="color-var">--accent-light</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-al&#39;,&#39;#deeef8&#39;,&#39;--accent-light&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-selected" value="#5b6cf0" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Selected color</div><div class="color-var">--selected</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-selected&#39;,&#39;#5b6cf0&#39;,&#39;--selected&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-sel-light" value="#eef0ff" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Selected light</div><div class="color-var">--selected-light</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-sel-light&#39;,&#39;#eef0ff&#39;,&#39;--selected-light&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-bg" value="#fdf6ee" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Background</div><div class="color-var">--bg</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-bg&#39;,&#39;#fdf6ee&#39;,&#39;--bg&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-card" value="#ffffff" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Card bg</div><div class="color-var">--card</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-card&#39;,&#39;#ffffff&#39;,&#39;--card&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-border" value="#e8ddd0" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Border</div><div class="color-var">--border</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-border&#39;,&#39;#e8ddd0&#39;,&#39;--border&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-text" value="#2a2218" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Text</div><div class="color-var">--text</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-text&#39;,&#39;#2a2218&#39;,&#39;--text&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-green" value="#2e8b57" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Correct color</div><div class="color-var">--green</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-green&#39;,&#39;#2e8b57&#39;,&#39;--green&#39;)">↩</button>
+  </div>
+  <div class="color-row-item">
+    <input type="color" id="dc-red" value="#c0392b" oninput="applyDesign()">
+    <div class="color-info"><div class="color-lbl">Wrong color</div><div class="color-var">--red</div></div>
+    <button class="btn-reset-c" onclick="resetC(&#39;dc-red&#39;,&#39;#c0392b&#39;,&#39;--red&#39;)">↩</button>
+  </div></div></div>
+      <div class="ed-card" style="border-radius: 14px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">🔤 Typography &amp; Layout</div>
+        <label class="ed">Font</label>
+        <select class="ed" id="dsFont" onchange="applyDesign()">
+          <option value="&#39;Zen Maru Gothic&#39;,sans-serif">Zen Maru Gothic</option>
+          <option value="&#39;Hiragino Kaku Gothic Pro&#39;,sans-serif">Hiragino</option>
+          <option value="Georgia,serif">Georgia</option>
+          <option value="Arial,sans-serif">Arial</option>
+        </select>
+        <label class="ed" style="margin-top:12px;">Question text size</label>
+        <div class="range-row"><input type="range" id="dsQSize" min="12" max="22" value="15" oninput="applyDesign();document.getElementById(&#39;dsQSizeVal&#39;).textContent=this.value+&#39;px&#39;"><span class="range-val" id="dsQSizeVal">15px</span></div>
+        <label class="ed" style="margin-top:12px;">Card radius</label>
+        <div class="range-row"><input type="range" id="dsRadius" min="0" max="28" value="14" oninput="applyDesign();document.getElementById(&#39;dsRadiusVal&#39;).textContent=this.value+&#39;px&#39;"><span class="range-val" id="dsRadiusVal">14px</span></div>
+        <label class="ed" style="margin-top:12px;">Card shadow</label>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button class="size-btn sel" data-sh="none" onclick="setShadow(this)">None</button>
+          <button class="size-btn" data-sh="soft" onclick="setShadow(this)">Soft</button>
+          <button class="size-btn" data-sh="strong" onclick="setShadow(this)">Strong</button>
+        </div>
+      </div>
+      <div class="ed-card" style="border-radius: 14px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">📝 Header Text</div>
+        <label class="ed">Label</label><input class="ed" id="dsHLabel" value="A1 Level · いろどり酒場" oninput="applyDesign()">
+        <label class="ed">Title</label><input class="ed" id="dsHTitle" value="🍱 従業員ルール — 練習" oninput="applyDesign()">
+        <label class="ed">Subtitle</label><input class="ed" id="dsHSub" value="Employee Rules Exercise" oninput="applyDesign()">
+      </div>
+      <div class="ed-card" style="border-radius: 14px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;">⚡ Features</div>
+        <div class="feat-list" id="featList">
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fFeedback" onchange="featState[&#39;fFeedback&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Show correct / wrong colors</div><div class="feat-desc">Color buttons green/red after answering</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fReveal" onchange="featState[&#39;fReveal&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Reveal correct answer on wrong</div><div class="feat-desc">Show correct option when student is wrong</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fFeedbackMsg" onchange="featState[&#39;fFeedbackMsg&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Feedback messages (✅ ❌)</div><div class="feat-desc">Show text messages after answering</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fHints" checked="" onchange="featState[&#39;fHints&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Hint chips (fill-in)</div><div class="feat-desc">Show clickable hints in Part 3</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fLegend" checked="" onchange="featState[&#39;fLegend&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Legend box</div><div class="feat-desc">Show the furigana/romaji legend</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fProgress" checked="" onchange="featState[&#39;fProgress&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Progress bar</div><div class="feat-desc">Show the progress bar</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fHistory" checked="" onchange="featState[&#39;fHistory&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">History tab</div><div class="feat-desc">Show 📊 history tab</div></div>
+  </div>
+  <div class="feat-row">
+    <label class="toggle-wrap">
+      <input type="checkbox" id="fQNum" checked="" onchange="featState[&#39;fQNum&#39;]=this.checked;applyFeatFlags();">
+      <span class="toggle-track"></span><span class="toggle-thumb"></span>
+    </label>
+    <div class="feat-info"><div class="feat-label">Question number label</div><div class="feat-desc">Show "QUESTION 01" label</div></div>
+  </div></div>
+      </div>
+      <button class="btn-save" style="width:100%;margin-bottom:8px;" onclick="saveDesign()">💾 Save design</button>
+      <button style="width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:11px;font-family:inherit;font-size:13px;color:var(--gray);cursor:pointer;" onclick="resetDesign()">↩ Reset design</button>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="ed-sec" id="edsec-6">
+      <div class="ed-card" style="border-radius: 14px;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;">🔒 Password</div>
+        <label class="ed">Current password</label><input class="ed" type="password" id="pwCur" placeholder="Current">
+        <label class="ed">New password</label><input class="ed" type="password" id="pwNew" placeholder="New (min 4 chars)">
+        <label class="ed">Confirm</label><input class="ed" type="password" id="pwCon" placeholder="Repeat new">
+        <div id="pwMsg" style="font-size:11px;min-height:14px;margin-top:8px;"></div>
+        <button class="btn-save" style="margin-top:10px;" onclick="changePw()">Change password</button>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <button onclick="lockEditor()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;color:var(--gray);cursor:pointer;">🔒 Lock &amp; go to exercise</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">🎨 Design saved!</div>
+
+<script>
+/* ══════════════════════════════════════
+   STORAGE KEYS
+══════════════════════════════════════ */
+const DKEY='iro-data-v4', SKEY='iro-state-v4', HKEY='iro-hist-v4',
+      IKEY='iro-imgs-v4', DSKEY='iro-design-v4', PWKEY='iro-pw-v4',
+      AHKEY='iro-answers-v4';
+
+/* ══════════════════════════════════════
+   DEFAULT DATA
+══════════════════════════════════════ */
+const DEF_SECTIONS = [
+  {id:'s0', type:'tf',    badge:'PART 1', title:'○か✕か？ — True or False?',       instr:'文を読んでください。正しいときは「○」。', rom:'bun wo yonde kudasai.', eng:'Read and press ○ or ✕.'},
+  {id:'s1', type:'mc',    badge:'PART 2', title:'えらんでください — Choose',          instr:'正しい答えをえらんでください。',          rom:'tadashii kotae wo erande kudasai.', eng:'Choose the correct answer.'},
+  {id:'s2', type:'fill',  badge:'PART 3', title:'ことばをかいてください — Fill in',    instr:'ひらがなでかいてください。',              rom:'hiragana de kaite kudasai.', eng:'Write in hiragana.'},
+  {id:'s3', type:'match', badge:'PART 4', title:'むすんでください — Match',            instr:'左と右をむすんでください。',              rom:'hidari to migi wo musunde kudasai.', eng:'Match left with right.'},
+];
+
+const DEF_TF = [
+  {id:'tf0',ja:'<ruby>制服<rt>せいふく</rt></ruby>はきれいにしてください。',rom:'Seifuku wa kirei ni shite kudasai.',eng:'Keep the uniform clean.',answer:true,img:null,showRom:true,showEng:true},
+  {id:'tf1',ja:'サンダルをはいてもいいです。',rom:'Sandaru wo haite mo ii desu.',eng:'Sandals are OK.',answer:false,img:null,showRom:true,showEng:true},
+  {id:'tf2',ja:'<ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いときは、<ruby>結<rt>むす</rt></ruby>んでください。',rom:'Kami ga nagai toki wa, musunde kudasai.',eng:'Tie long hair.',answer:true,img:null,showRom:true,showEng:true},
+  {id:'tf3',ja:'<ruby>料理<rt>りょうり</rt></ruby>するとき、ネックレスをしてもいいです。',rom:'Ryouri suru toki, nekkuresu wo shite mo ii desu.',eng:'Necklaces OK when cooking.',answer:false,img:null,showRom:true,showEng:true},
+  {id:'tf4',ja:'<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いときは<ruby>前<rt>まえ</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>してください。',rom:'Taichou ga warui toki wa mae ni renraku shite kudasai.',eng:'Contact us when unwell.',answer:true,img:null,showRom:true,showEng:true},
+];
+const DEF_MC = [
+  {id:'mc0',ja:'<ruby>爪<rt>つめ</rt></ruby>はどうしますか？',rom:'Tsume wa dou shimasu ka?',eng:'What do you do with nails?',multi:false,img:null,showRom:true,showEng:true,options:[
+    {ja:'<ruby>長<rt>なが</rt></ruby>くしてください。',rom:'Nagaku shite kudasai.',correct:false,img:null},
+    {ja:'<ruby>短<rt>みじか</rt></ruby>く<ruby>切<rt>き</rt></ruby>ってください。',rom:'Mijikaku kitte kudasai.',correct:true,img:null},
+    {ja:'マニキュアをぬってください。',rom:'Manikyua wo nutte kudasai.',correct:false,img:null},
+  ]},
+  {id:'mc1',ja:'どの<ruby>髪色<rt>かみいろ</rt></ruby>はだめですか？',rom:'Dono kamiiro wa dame desu ka?',eng:'Which hair colors are not allowed?',multi:false,img:null,showRom:true,showEng:true,options:[
+    {ja:'<ruby>黒<rt>くろ</rt></ruby>と<ruby>茶色<rt>ちゃいろ</rt></ruby>',rom:'kuro to chairo',correct:false,img:null},
+    {ja:'ピンクと<ruby>緑<rt>みどり</rt></ruby>と<ruby>青<rt>あお</rt></ruby>',rom:'pinku to midori to ao',correct:true,img:null},
+    {ja:'<ruby>白<rt>しろ</rt></ruby>と<ruby>金色<rt>きんいろ</rt></ruby>',rom:"shiro to kin'iro",correct:false,img:null},
+  ]},
+];
+const DEF_FILL = [
+  {id:'f0',ja:'<ruby>制服<rt>せいふく</rt></ruby>はいつも（　　　）にしてください。',rom:'Seifuku wa itsumo (　) ni shite kudasai.',eng:'Keep uniform always (　).',hints:[{ja:'せいけつ',rom:'seiketsu'},{ja:'きれい',rom:'kirei'}],answers:['せいけつ','きれい'],img:null,showRom:true,showEng:true},
+  {id:'f1',ja:'<ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いときは、かならず（　　　）でください。',rom:'Kami ga nagai toki wa, kanarazu (　) de kudasai.',eng:'When long, please (　) hair.',hints:[{ja:'むすん',rom:'musun'},{ja:'きって',rom:'kitte'}],answers:['むすん'],img:null,showRom:true,showEng:true},
+  {id:'f2',ja:'マニキュアとジェルネイルは（　　　）です。',rom:'Manikyua to jeru neiru wa (　) desu.',eng:'Nail polish is (　).',hints:[{ja:'だめ',rom:'dame'},{ja:'いい',rom:'ii'}],answers:['だめ'],img:null,showRom:true,showEng:true},
+];
+const DEF_MATCH = [
+  {id:'m0',left:{ja:'<ruby>制服<rt>せいふく</rt></ruby>',rom:'seifuku',img:null},right:'Uniform'},
+  {id:'m1',left:{ja:'<ruby>清潔<rt>せいけつ</rt></ruby>',rom:'seiketsu',img:null},right:'Clean'},
+  {id:'m2',left:{ja:'<ruby>爪<rt>つめ</rt></ruby>',rom:'tsume',img:null},right:'Nails'},
+  {id:'m3',left:{ja:'<ruby>連絡<rt>れんらく</rt></ruby>',rom:'renraku',img:null},right:'Contact'},
+  {id:'m4',left:{ja:'<ruby>消毒<rt>しょうどく</rt></ruby>',rom:'shoudoku',img:null},right:'Disinfect'},
+];
+
+let D = {
+  sections: JSON.parse(JSON.stringify(DEF_SECTIONS)),
+  tf:       JSON.parse(JSON.stringify(DEF_TF)),
+  mc:       JSON.parse(JSON.stringify(DEF_MC)),
+  fill:     JSON.parse(JSON.stringify(DEF_FILL)),
+  match:    JSON.parse(JSON.stringify(DEF_MATCH)),
+};
+let imgStore = {};
+
+/* ══ FEATURES ══ */
+const FEATS = [
+  {id:'fFeedback',  label:'Show correct / wrong colors',       desc:'Color buttons green/red after answering',      def:true},
+  {id:'fReveal',    label:'Reveal correct answer on wrong',    desc:'Show correct option when student is wrong',    def:true},
+  {id:'fFeedbackMsg',label:'Feedback messages (✅ ❌)',        desc:'Show text messages after answering',           def:true},
+  {id:'fHints',     label:'Hint chips (fill-in)',              desc:'Show clickable hints in Part 3',               def:true},
+  {id:'fLegend',    label:'Legend box',                        desc:'Show the furigana/romaji legend',              def:true},
+  {id:'fProgress',  label:'Progress bar',                      desc:'Show the progress bar',                        def:true},
+  {id:'fHistory',   label:'History tab',                       desc:'Show 📊 history tab',                          def:true},
+  {id:'fQNum',      label:'Question number label',             desc:'Show "QUESTION 01" label',                     def:true},
+];
+let featState = {};
+FEATS.forEach(f=>featState[f.id]=f.def);
+
+function feat(id){ return featState[id]!==false; }
+
+/* ══ STORAGE WRAPPER — falls back to localStorage if window.storage fails ══ */
+const store = {
+  async set(key, value){
+    // Try window.storage first
+    try{
+      if(window.storage){
+        const r = await window.storage.set(key, value);
+        if(r) return true;
+      }
+    }catch(e){}
+    // Fallback: localStorage
+    try{ localStorage.setItem(key, value); return true; }catch(e){ return false; }
+  },
+  async get(key){
+    // Try window.storage first
+    try{
+      if(window.storage){
+        const r = await window.storage.get(key);
+        if(r) return r;
+      }
+    }catch(e){}
+    // Fallback: localStorage
+    try{
+      const v = localStorage.getItem(key);
+      if(v!==null) return {value: v};
+    }catch(e){}
+    return null;
+  },
+  async delete(key){
+    try{ if(window.storage) await window.storage.delete(key); }catch(e){}
+    try{ localStorage.removeItem(key); }catch(e){}
+  }
+};
+function genId(){ return 'i'+Math.random().toString(36).slice(2)+Date.now(); }
+function iSrc(id){ return id&&imgStore[id]?imgStore[id]:null; }
+function imgTag(id){ const s=iSrc(id); return s?`<div class="q-img-wrap"><img src="${s}"></div>`:''; }
+function optImg(id){ const s=iSrc(id); return s?`<img class="opt-img" src="${s}">`:''; }
+function matchImg(id){ const s=iSrc(id); return s?`<img src="${s}">`:''; }
+
+function imgWidget(storageKey, currentId, lbl){
+  const uid='iw'+Math.random().toString(36).slice(2);
+  const has=iSrc(currentId);
+  return `
+  <label class="ed" style="margin-top:8px;">🖼 ${lbl||'Image'}</label>
+  <div class="img-box" id="ib_${uid}">
+    <img class="img-prev ${has?'show':''}" id="ip_${uid}" src="${has||''}">
+    <div class="img-btns">
+      <button class="btn-img" onclick="document.getElementById('if_${uid}').click()">📁 Upload</button>
+      <button class="btn-img-rm" id="irm_${uid}" ${has?'':'style="display:none"'} onclick="rmImg('${uid}','${storageKey}')">✕</button>
+      <span class="img-stat" id="is_${uid}">${has?'Loaded':'No image'}</span>
+    </div>
+    <input type="file" id="if_${uid}" accept="image/*" onchange="handleImg(event,'${uid}','${storageKey}')">
+  </div>`;
+}
+function handleImg(evt,uid,key){
+  const file=evt.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const id=genId(); imgStore[id]=e.target.result;
+    setRef(key,id);
+    document.getElementById('ip_'+uid).src=e.target.result;
+    document.getElementById('ip_'+uid).classList.add('show');
+    document.getElementById('irm_'+uid).style.display='';
+    document.getElementById('is_'+uid).textContent='Loaded ✓';
+  };
+  r.readAsDataURL(file);
+}
+function rmImg(uid,key){
+  setRef(key,null);
+  document.getElementById('ip_'+uid).classList.remove('show');
+  document.getElementById('ip_'+uid).src='';
+  document.getElementById('irm_'+uid).style.display='none';
+  document.getElementById('is_'+uid).textContent='No image';
+}
+function setRef(key,id){
+  const p=key.split('.'); let o=D;
+  for(let i=0;i<p.length-1;i++) o=isNaN(p[i])?o[p[i]]:o[parseInt(p[i])];
+  o[p[p.length-1]]=id;
+}
+
+/* ══ mini toggle html ══ */
+function miniTog(id,val,onch){
+  return `<label class="mini-tog"><input type="checkbox" id="${id}" ${val!==false?'checked':''} onchange="${onch}"><span class="mini-track"></span><span class="mini-thumb"></span></label>`;
+}
+
+/* ══════════════════════════════════════
+   EXERCISE ENGINE
+══════════════════════════════════════ */
+let exState={};
+const FB={
+  ok:['✅ せいかい！ Correct!','✅ すばらしい！ Excellent!','✅ よくできました！ Well done!'],
+  ng:['❌ ちがいます。 Not quite.','❌ もういちど！ Try again!'],
+};
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+
+function initExState(){
+  const secs=D.sections;
+  exState={
+    done:   new Array(secs.length).fill(false),
+    tf:     new Array(D.tf.length).fill(false),
+    mc:     new Array(D.mc.length).fill(false),
+    mcMulti:{},
+    fill:   new Array(D.fill.length).fill(false),
+    matchLeft:null, matchCount:0,
+    score:{tf:0,mc:0,fill:0,match:0,total:0,max:0},
+    cur:0,
+    // answer tracking for review
+    tfChoices:   new Array(D.tf.length).fill(null),   // 'c' or 'w'
+    mcChoices:   new Array(D.mc.length).fill(null),   // array of selected ids
+    fillValues:  new Array(D.fill.length).fill(''),   // typed value
+    matchPairs:  [],                                   // [{leftId,rightId,rightText}]
+  };
+}
+
+function buildExercise(){
+  // Always reset state fresh
+  initExState();
+  const secs=D.sections;
+  // Build section tabs
+  const tabsEl=document.getElementById('secTabs');
+  tabsEl.innerHTML=secs.map((s,i)=>`<div class="sec-tab ${i===0?'active':''}" id="stab${i}" onclick="goSec(${i})">${s.badge}</div>`).join('');
+  if(feat('fHistory')) tabsEl.innerHTML+=`<div class="sec-tab" id="stabH" onclick="toggleHist()">📊</div>`;
+
+  // Build sections
+  let html='';
+  secs.forEach((s,i)=>{
+    html+=`<div class="ex-sec ${i===0?'active':''}" id="exsec${i}">`;
+    html+=`<div class="sec-header"><span class="sec-badge">${s.badge}</span><span class="sec-title-text">${s.title}</span></div>`;
+    html+=`<div class="sec-instr">${s.instr}<br><em>${s.rom}</em><br><em class="eng">${s.eng}</em></div>`;
+    if(s.type==='tf')    html+=buildTF(i);
+    if(s.type==='mc')    html+=buildMC(i);
+    if(s.type==='fill')  html+=buildFill(i);
+    if(s.type==='match') html+=buildMatch(i);
+    html+=`<button class="next-btn" id="enext${i}" onclick="nextSec(${i})" disabled>`;
+    html+= i<secs.length-1 ? 'つぎへ →' : 'けっかをみる 🏆';
+    html+=`</button>`;
+    // Score card only on last section
+    if(i===secs.length-1){
+      html+=`<div class="score-card" id="scoreCard">
+        <div class="score-emoji" id="scEmoji">🎉</div>
+        <div class="score-num" id="scNum">--</div>
+        <div class="score-lbl">Total Score</div>
+        <div class="score-msg" id="scMsg"></div>
+        <div class="score-date" id="scDate"></div>
+        <div class="score-acts">
+          <button class="btn-retry" onclick="retryEx()">🔄 もういちど</button>
+          <button class="btn-hist" onclick="toggleHist()">📊 きろく</button>
+          <button style="background:var(--accent);color:white;border:none;border-radius:10px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;" onclick="showReview()">📝 My Answers</button>
+        </div>
+      </div>`;
+    }
+    html+=`</div>`;
+  });
+  document.getElementById('exRender').innerHTML=html;
+  updateProg();
+  applyFeatFlags();
+}
+
+function buildTF(si){
+  let h='';
+  D.tf.forEach((q,i)=>{
+    const sR=q.showRom!==false, sE=q.showEng!==false;
+    const ca=q.answer?`tfAns(this,'c',${i},${si})`:`tfAns(this,'w',${i},${si})`;
+    const wa=q.answer?`tfAns(this,'w',${i},${si})`:`tfAns(this,'c',${i},${si})`;
+    h+=`<div class="q-card">`;
+    if(feat('fQNum')) h+=`<div class="q-num">Q${String(i+1).padStart(2,'0')}</div>`;
+    h+=imgTag(q.img);
+    h+=`<div class="q-text">${q.ja}</div>`;
+    if(sR) h+=`<div class="q-rom">${q.rom}</div>`;
+    if(sE) h+=`<div class="q-eng">${q.eng}</div>`;
+    h+=`<div class="tf-row" id="tfr${i}">
+      <button class="tf-btn" onclick="${ca}">○ はい<span class="rom">hai</span></button>
+      <button class="tf-btn" onclick="${wa}">✕ いいえ<span class="rom">iie</span></button>
+    </div>`;
+    h+=`<div class="feedback" id="fbtf${i}"></div></div>`;
+  });
+  return h;
+}
+
+function buildMC(si){
+  let h='';
+  D.mc.forEach((q,qi)=>{
+    const sR=q.showRom!==false, sE=q.showEng!==false;
+    h+=`<div class="q-card">`;
+    if(feat('fQNum')) h+=`<div class="q-num">Q${String(qi+1).padStart(2,'0')}</div>`;
+    h+=imgTag(q.img);
+    h+=`<div class="q-text">${q.ja}</div>`;
+    if(sR) h+=`<div class="q-rom">${q.rom}</div>`;
+    if(sE) h+=`<div class="q-eng">${q.eng}</div>`;
+    h+=`<div class="mc-options" id="mco${qi}">`;
+    const fn=q.multi?'mcMul':'mcAns';
+    q.options.forEach((o,oi)=>{
+      h+=`<button class="mc-btn" onclick="${fn}(this,${o.correct},${qi},${si})" data-id="${oi}">`;
+      h+=`${String.fromCharCode(97+oi)}) ${o.ja}`;
+      if(o.img&&imgStore[o.img]) h+=`<img class="opt-img" src="${imgStore[o.img]}">`;
+      if(sR) h+=`<span class="rom">${o.rom}</span>`;
+      h+=`</button>`;
+    });
+    h+=`</div><div class="feedback" id="fbmc${qi}"></div></div>`;
+  });
+  return h;
+}
+
+function buildFill(si){
+  let h='';
+  D.fill.forEach((q,i)=>{
+    const sR=q.showRom!==false, sE=q.showEng!==false;
+    h+=`<div class="q-card">`;
+    if(feat('fQNum')) h+=`<div class="q-num">Q${String(i+1).padStart(2,'0')}</div>`;
+    h+=imgTag(q.img);
+    h+=`<div class="q-text">${q.ja}</div>`;
+    if(sR) h+=`<div class="q-rom">${q.rom}</div>`;
+    if(sE) h+=`<div class="q-eng">${q.eng}</div>`;
+    if(feat('fHints')){
+      h+=`<div class="hint-chips">`;
+      q.hints.forEach(hn=>h+=`<span class="chip" onclick="useHint(this,'fi${i}','${hn.ja}')">${hn.ja} <span class="rom">${hn.rom}</span></span>`);
+      h+=`</div>`;
+    }
+    h+=`<input class="blank-input" id="fi${i}" type="text" placeholder="ここにかいてください" oninput="this.classList.remove('selected-neutral')">`;
+    h+=`<button class="check-btn" onclick="checkFill(${i},${si})">こたえをみる</button>`;
+    h+=`<div class="feedback" id="fbfi${i}"></div></div>`;
+  });
+  return h;
+}
+
+function buildMatch(si){
+  const shuffled=[...D.match].map((p,i)=>({...p,_i:i})).sort(()=>Math.random()-.5);
+  let h=`<div class="q-card"><div class="match-grid">`;
+  h+=`<div class="match-col" id="mLeft">`;
+  D.match.forEach((p,i)=>{
+    h+=`<div class="match-item" data-id="${i}" onclick="selMatch(this,'left')">`;
+    if(p.left.img&&imgStore[p.left.img]) h+=`<img src="${imgStore[p.left.img]}">`;
+    h+=`<div>${p.left.ja}<span class="rom">${p.left.rom}</span></div></div>`;
+  });
+  h+=`</div><div class="match-col" id="mRight">`;
+  shuffled.forEach(p=>{
+    h+=`<div class="match-item" data-id="${p._i}" onclick="selMatch(this,'right')"><div>${p.right}</div></div>`;
+  });
+  h+=`</div></div><div class="feedback" id="fbmatch"></div></div>`;
+  return h;
+}
+
+/* ── Section navigation ── */
+function goSec(i){
+  document.querySelectorAll('.ex-sec').forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.querySelectorAll('.sec-tab:not(#stabH)').forEach((t,j)=>t.classList.toggle('active',j===i));
+  exState.cur=i;
+}
+function nextSec(i){
+  const secs=D.sections;
+  if(i<secs.length-1){ goSec(i+1); }
+  else { showScore(); }
+}
+function updateProg(){
+  const done=exState.done.filter(Boolean).length;
+  const total=D.sections.length;
+  document.getElementById('progFill').style.width=(total?done/total*100:0)+'%';
+  document.getElementById('progTxt').textContent=done+' / '+total;
+}
+function checkSecDone(si){
+  const s=D.sections[si];
+  let done=false;
+  if(s.type==='tf')    done=exState.tf.every(Boolean);
+  if(s.type==='mc')    done=exState.mc.every(Boolean);
+  if(s.type==='fill')  done=exState.fill.every(Boolean);
+  if(s.type==='match') done=exState.matchCount>=D.match.length;
+  if(done){
+    exState.done[si]=true;
+    const tab=document.getElementById('stab'+si);
+    if(tab) tab.classList.add('done');
+    const btn=document.getElementById('enext'+si);
+    if(btn) btn.disabled=false;
+    updateProg();
+    saveExState();
+  }
+}
+
+/* ── TF ── */
+function tfAns(btn,res,idx,si){
+  if(exState.tf[idx])return;
+  exState.tf[idx]=true;
+  exState.tfChoices[idx]=res;  // record choice
+  const row=document.getElementById('tfr'+idx);
+  row.querySelectorAll('.tf-btn').forEach(b=>b.classList.add('disabled'));
+  const ok = res==='c';
+  if(ok) exState.score.tf++;
+  if(feat('fFeedback')){
+    btn.classList.add(ok?'correct':'wrong');
+    if(!ok && feat('fReveal')){
+      const other=[...row.querySelectorAll('.tf-btn')].find(b=>b!==btn);
+      if(other) other.classList.add('reveal');
+    }
+  } else {
+    btn.classList.add('selected-neutral');
+  }
+  if(feat('fFeedbackMsg')){
+    const fb=document.getElementById('fbtf'+idx);
+    fb.classList.add('show', feat('fFeedback')?(ok?'ok':'ng'):'neutral');
+    fb.textContent=feat('fFeedback')?(ok?rnd(FB.ok):rnd(FB.ng)):'記録しました (Recorded)';
+  }
+  checkSecDone(si);
+}
+
+/* ── MC single ── */
+function mcAns(btn,isC,qi,si){
+  if(exState.mc[qi])return;
+  exState.mc[qi]=true;
+  if(!exState.mcChoices[qi]) exState.mcChoices[qi]=[];
+  exState.mcChoices[qi].push(btn.dataset.id||'0');  // record choice
+  const opts=document.getElementById('mco'+qi);
+  opts.querySelectorAll('.mc-btn').forEach(b=>b.classList.add('disabled'));
+  if(feat('fFeedback')){
+    btn.classList.add(isC?'correct':'wrong');
+    if(!isC && feat('fReveal'))
+      opts.querySelectorAll('.mc-btn').forEach(b=>{if(b.getAttribute('onclick').includes('true'))b.classList.add('reveal');});
+  } else {
+    btn.classList.add('selected-neutral');
+  }
+  if(isC) exState.score.mc++;
+  if(feat('fFeedbackMsg')){
+    const fb=document.getElementById('fbmc'+qi);
+    fb.classList.add('show',feat('fFeedback')?(isC?'ok':'ng'):'neutral');
+    fb.textContent=feat('fFeedback')?(isC?rnd(FB.ok):rnd(FB.ng)):'記録しました';
+  }
+  checkSecDone(si);
+}
+
+/* ── MC multi ── */
+function mcMul(btn,isC,qi,si){
+  if(!exState.mcMulti[qi]) exState.mcMulti[qi]={done:false,sel:new Set()};
+  const m=exState.mcMulti[qi]; if(m.done)return;
+  const id=btn.dataset.id; if(m.sel.has(id))return;
+  m.sel.add(id);
+  if(feat('fFeedback')) btn.classList.add(isC?'correct':'wrong');
+  else btn.classList.add('selected-neutral');
+  const cIds=new Set(D.mc[qi].options.map((o,i)=>o.correct?String(i):null).filter(Boolean));
+  const finished=!isC||([...m.sel].every(x=>cIds.has(x))&&m.sel.size===cIds.size);
+  if(finished){
+    m.done=true; exState.mc[qi]=true;
+    const allR=isC&&[...m.sel].every(x=>cIds.has(x))&&m.sel.size===cIds.size;
+    if(allR) exState.score.mc++;
+    document.querySelectorAll(`#mco${qi} .mc-btn`).forEach(b=>{
+      b.classList.add('disabled');
+      if(feat('fFeedback')&&feat('fReveal')&&cIds.has(b.dataset.id)&&!m.sel.has(b.dataset.id)) b.classList.add('reveal');
+    });
+    if(feat('fFeedbackMsg')){
+      const fb=document.getElementById('fbmc'+qi);
+      fb.classList.add('show',feat('fFeedback')?(allR?'ok':'ng'):'neutral');
+      fb.textContent=feat('fFeedback')?(allR?'✅ すべて せいかい！':rnd(FB.ng)):'記録しました';
+    }
+    checkSecDone(si);
+  }
+}
+
+/* ── Fill ── */
+function useHint(chip,id,val){chip.classList.add('used');const el=document.getElementById(id);el.value=val;el.classList.remove('selected-neutral');}
+function checkFill(idx,si){
+  const inp=document.getElementById('fi'+idx);
+  const val=inp.value.trim();
+  if(exState.fill[idx])return;
+  exState.fillValues[idx]=val;  // record value
+  const ok=D.fill[idx].answers.some(a=>val===a);
+  exState.fill[idx]=true;
+  if(ok) exState.score.fill++;
+  if(feat('fFeedback')){
+    inp.classList.add(ok?'correct':'wrong');
+    if(ok) inp.disabled=true;
+  } else {
+    inp.classList.add('selected-neutral');
+    inp.disabled=true;
+  }
+  if(feat('fFeedbackMsg')){
+    const fb=document.getElementById('fbfi'+idx);
+    if(feat('fFeedback')){
+      fb.classList.add('show',ok?'ok':'ng');
+      fb.textContent=ok?rnd(FB.ok)+' 「'+val+'」':(feat('fReveal')?'❌ こたえ: 「'+D.fill[idx].answers[0]+'」':'❌ もういちど！');
+    } else {
+      fb.classList.add('show','neutral');
+      fb.textContent='記録しました';
+    }
+  }
+  checkSecDone(si);
+}
+
+/* ── Match ── */
+function selMatch(item,side){
+  if(item.classList.contains('matched')||item.classList.contains('matched-neutral'))return;
+  const si=D.sections.findIndex(s=>s.type==='match');
+  if(side==='left'){
+    document.querySelectorAll('#mLeft .match-item').forEach(i=>i.classList.remove('selected'));
+    item.classList.add('selected'); exState.matchLeft=item;
+  } else {
+    if(!exState.matchLeft)return;
+    const matched=exState.matchLeft.dataset.id===item.dataset.id;
+    if(matched){
+      const cls=feat('fFeedback')?'matched':'matched-neutral';
+      exState.matchLeft.classList.remove('selected');
+      exState.matchLeft.classList.add(cls);
+      item.classList.add(cls);
+      exState.score.match++; exState.matchCount++;
+      // record this pair
+      exState.matchPairs.push({
+        leftId:  parseInt(exState.matchLeft.dataset.id),
+        rightId: parseInt(item.dataset.id),
+        rightText: item.querySelector('div')?.textContent||item.textContent,
+      });
+      exState.matchLeft=null;
+      if(exState.matchCount>=D.match.length){
+        if(feat('fFeedbackMsg')){
+          const fb=document.getElementById('fbmatch');
+          fb.classList.add('show',feat('fFeedback')?'ok':'neutral');
+          fb.textContent=feat('fFeedback')?'✅ ぜんぶ せいかい！':'記録しました';
+        }
+        checkSecDone(si>=0?si:D.sections.length-1);
+      }
+    } else {
+      if(feat('fFeedback')){
+        item.classList.add('wrong-flash'); exState.matchLeft.classList.add('wrong-flash');
+        setTimeout(()=>{
+          item.classList.remove('wrong-flash');
+          if(exState.matchLeft){exState.matchLeft.classList.remove('wrong-flash','selected');exState.matchLeft=null;}
+        },500);
+      } else {
+        exState.matchLeft.classList.remove('selected'); exState.matchLeft=null;
+      }
+    }
+  }
+}
+
+/* ── Score ── */
+async function showScore(){
+  const s=exState.score;
+  const total=s.tf+s.mc+s.fill+s.match;
+  const max=D.tf.length+D.mc.length+D.fill.length+D.match.length;
+  const pct=max?Math.round(total/max*100):0;
+  document.getElementById('scNum').textContent=total+' / '+max;
+  let em,msg;
+  if(pct===100){em='🏆';msg='かんぺき！Perfect!';}
+  else if(pct>=80){em='🎉';msg='すごい！Great job!';}
+  else if(pct>=60){em='😊';msg='よくできました！Good work!';}
+  else{em='💪';msg='もういちどやろう！Try again!';}
+  document.getElementById('scEmoji').textContent=em;
+  document.getElementById('scMsg').textContent=msg;
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('ja-JP');
+  const timeStr=now.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('scDate').textContent='📅 '+dateStr+' '+timeStr;
+  document.getElementById('scoreCard').classList.add('show');
+  document.getElementById('enext'+(D.sections.length-1)).disabled=true;
+
+  // Save score to history
+  await saveHist(total,max);
+
+  // Save full answers for review
+  try{
+    let prev=[];
+    try{const r=await store.get(AHKEY);if(r)prev=JSON.parse(r.value);}catch(e){}
+    const record = {
+      score:total, max, pct, date:dateStr, time:timeStr,
+      answers:{
+        tf:   exState.tfChoices.map((ch,i)=>({
+                answered: exState.tf[i],
+                choice: ch,
+                correct: ch ? (ch==='c')===D.tf[i]?.answer : null,
+              })),
+        mc:   exState.mc.map((answered,qi)=>{
+                const m=exState.mcMulti[qi];
+                const sel=[...(m?.sel||exState.mcChoices?.[qi]||[])];
+                const cIds=new Set(D.mc[qi]?.options.map((o,i)=>o.correct?String(i):null).filter(Boolean)||[]);
+                return {answered, selected:sel,
+                  allCorrect: sel.length===cIds.size&&sel.every(x=>cIds.has(x))};
+              }),
+        fill: exState.fillValues.map((val,i)=>({
+                answered: exState.fill[i],
+                value: val,
+                correct: D.fill[i]?.answers.some(a=>a===val)??false,
+              })),
+        match: exState.matchPairs,
+      }
+    };
+    prev.unshift(record);
+    if(prev.length>10) prev=prev.slice(0,10);
+    await store.set(AHKEY, JSON.stringify(prev));
+  }catch(e){console.error('Answer save error',e);}
+}
+async function retryEx(){
+  try{await store.delete(SKEY);}catch(e){}
+  buildExercise();
+  document.querySelectorAll('.sec-tab').forEach((t,i)=>{t.classList.toggle('active',i===0);t.classList.remove('done');});
+}
+
+/* ── History ── */
+function toggleHist(){
+  const p=document.getElementById('histPanel');
+  const show=p.classList.toggle('show');
+  const t=document.getElementById('stabH');
+  if(t) t.classList.toggle('active',show);
+  if(show) renderHist();
+}
+async function saveHist(s,m){
+  let h=[];try{const r=await store.get(HKEY);if(r)h=JSON.parse(r.value);}catch(e){}
+  const now=new Date();
+  h.unshift({s,m,pct:Math.round(s/m*100),date:now.toLocaleDateString('ja-JP'),time:now.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})});
+  if(h.length>10)h=h.slice(0,10);
+  try{await store.set(HKEY,JSON.stringify(h));}catch(e){}
+}
+async function renderHist(){
+  let h=[];try{const r=await store.get(HKEY);if(r)h=JSON.parse(r.value);}catch(e){}
+  const el=document.getElementById('histList');
+  if(!h.length){el.innerHTML='<em style="font-size:12px;color:var(--gray);">No records yet.</em>';return;}
+  el.innerHTML=h.map((x,i)=>`<div class="hist-row"><div><b>#${i+1}</b> <span style="font-size:10px;color:var(--gray);">${x.date} ${x.time}</span></div><div style="font-weight:700;color:var(--primary);">${x.s}/${x.m} (${x.pct}%)</div></div>`).join('');
+}
+async function clearHist(){
+  try{await store.delete(HKEY);}catch(e){}
+  try{await store.delete(AHKEY);}catch(e){}
+  document.getElementById('reviewPanel').style.display='none';
+  renderHist();
+  toast('🗑 Cleared!');
+}
+
+/* ── Save/Restore exercise state ── */
+async function saveExState(){
+  try{
+    // Save full answers for review
+    const snap = {
+      done:exState.done, score:exState.score, cur:exState.cur,
+      answers:{
+        tf:  exState.tf.map((answered,i)=>({answered, choice:exState.tfChoices?.[i]??null, correct: answered ? D.tf[i]?.answer : null})),
+        mc:  exState.mc.map((answered,qi)=>({answered, selected:[...(exState.mcMulti[qi]?.sel||[])], choices:exState.mcChoices?.[qi]??null})),
+        fill:exState.fill.map((answered,i)=>({answered, value:exState.fillValues?.[i]??'', correct:answered?D.fill[i]?.answers.some(a=>a===(exState.fillValues?.[i]??'')):null})),
+        match:exState.matchPairs||[],
+      }
+    };
+    await store.set(SKEY, JSON.stringify(snap));
+    showBanner();
+  }catch(e){}
+}
+
+async function restoreExState(){
+  try{
+    const r=await store.get(SKEY); if(!r)return;
+    document.getElementById('resumeBadge').style.display='flex';
+  }catch(e){}
+}
+function showBanner(){const b=document.getElementById('saveBanner');b.classList.add('show');setTimeout(()=>b.classList.remove('show'),2000);}
+
+/* ── Review answers ── */
+async function showReview(){
+  // Load all saved attempts from history key + current state
+  let attempts = [];
+  try{const r=await store.get(AHKEY); if(r) attempts=JSON.parse(r.value);}catch(e){}
+
+  const panel = document.getElementById('reviewPanel');
+  const content = document.getElementById('reviewContent');
+
+  if(!attempts.length){
+    content.innerHTML='<p style="font-size:12px;color:var(--gray);text-align:center;padding:20px;">まだ答えがありません。<br><em>No saved answers yet. Complete the exercise first.</em></p>';
+    panel.style.display='block';
+    panel.scrollIntoView({behavior:'smooth'});
+    return;
+  }
+
+  // Tabs for attempts
+  let html=`<div class="review-tabs">`;
+  attempts.forEach((a,i)=>{ html+=`<button class="review-tab ${i===0?'active':''}" onclick="showAttempt(${i})" id="ratab${i}">#${i+1} ${a.date} ${a.time}</button>`; });
+  html+=`</div><div id="attemptContent"></div>`;
+  content.innerHTML=html;
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth'});
+  renderAttempt(attempts, 0);
+}
+
+window.showAttempt = function(i){
+  document.querySelectorAll('.review-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  window._reviewAttempts = window._reviewAttempts || [];
+  renderAttempt(window._reviewAttempts, i);
+};
+
+function renderAttempt(attempts, idx){
+  window._reviewAttempts = attempts;
+  const a = attempts[idx];
+  if(!a){return;}
+  const showFeedback = feat('fFeedback');
+  const el = document.getElementById('attemptContent');
+  let h='';
+
+  h+=`<div style="display:flex;align-items:center;gap:12px;background:var(--primary-light);border-radius:10px;padding:12px 16px;margin-bottom:14px;">`;
+  h+=`<div style="font-size:28px;">`;
+  h+= a.pct===100?'🏆': a.pct>=80?'🎉': a.pct>=60?'😊':'💪';
+  h+=`</div><div><div style="font-size:18px;font-weight:700;color:var(--primary);">${a.score} / ${a.max} <span style="font-size:12px;font-weight:400;">(${a.pct}%)</span></div>`;
+  h+=`<div style="font-size:11px;color:var(--gray);">📅 ${a.date} ${a.time}</div></div></div>`;
+
+  // TF answers
+  if(a.answers?.tf?.length){
+    h+=`<div class="review-section-title">① True / False</div>`;
+    a.answers.tf.forEach((ans,i)=>{
+      const q=D.tf[i]; if(!q)return;
+      h+=`<div class="review-q">`;
+      h+=`<div class="review-q-text">${q.ja}</div>`;
+      if(!ans.answered){
+        h+=`<span class="review-ans neutral">— 未回答 Not answered</span>`;
+      } else {
+        const chosen = ans.choice==='c' ? '○ はい (hai)' : '✕ いいえ (iie)';
+        const isCorrect = (ans.choice==='c') === q.answer;
+        if(showFeedback){
+          h+=`<span class="review-ans ${isCorrect?'correct':'wrong'}">${isCorrect?'✅':'❌'} ${chosen}</span>`;
+          if(!isCorrect) h+=`<div class="review-correct-ans">✅ こたえ: ${q.answer?'○ はい':'✕ いいえ'}</div>`;
+        } else {
+          h+=`<span class="review-ans neutral">→ ${chosen}</span>`;
+        }
+      }
+      h+=`</div>`;
+    });
+  }
+
+  // MC answers
+  if(a.answers?.mc?.length){
+    h+=`<div class="review-section-title">② Choose</div>`;
+    a.answers.mc.forEach((ans,qi)=>{
+      const q=D.mc[qi]; if(!q)return;
+      h+=`<div class="review-q">`;
+      h+=`<div class="review-q-text">${q.ja}</div>`;
+      if(!ans.answered){
+        h+=`<span class="review-ans neutral">— 未回答 Not answered</span>`;
+      } else {
+        const selIds=[...(ans.selected||[])];
+        selIds.forEach(oid=>{
+          const o=q.options[parseInt(oid)]; if(!o)return;
+          const label=String.fromCharCode(97+parseInt(oid))+') '+o.ja;
+          if(showFeedback){
+            h+=`<span class="review-ans ${o.correct?'correct':'wrong'}">${o.correct?'✅':'❌'} ${label}</span><br>`;
+          } else {
+            h+=`<span class="review-ans neutral">→ ${label}</span><br>`;
+          }
+        });
+        if(showFeedback){
+          const correctOpts=q.options.map((o,oi)=>o.correct?String(oi):null).filter(Boolean);
+          const allRight=selIds.length===correctOpts.length&&selIds.every(x=>correctOpts.includes(x));
+          if(!allRight){
+            const corrLabels=correctOpts.map(oi=>String.fromCharCode(97+parseInt(oi))+') '+q.options[parseInt(oi)].ja).join(', ');
+            h+=`<div class="review-correct-ans">✅ こたえ: ${corrLabels}</div>`;
+          }
+        }
+      }
+      h+=`</div>`;
+    });
+  }
+
+  // Fill answers
+  if(a.answers?.fill?.length){
+    h+=`<div class="review-section-title">③ Fill in</div>`;
+    a.answers.fill.forEach((ans,i)=>{
+      const q=D.fill[i]; if(!q)return;
+      h+=`<div class="review-q">`;
+      h+=`<div class="review-q-text">${q.ja}</div>`;
+      if(!ans.answered||ans.value===''){
+        h+=`<span class="review-ans neutral">— 未回答 Not answered</span>`;
+      } else {
+        if(showFeedback){
+          h+=`<span class="review-ans ${ans.correct?'correct':'wrong'}">${ans.correct?'✅':'❌'} 「${ans.value}」</span>`;
+          if(!ans.correct) h+=`<div class="review-correct-ans">✅ こたえ: 「${q.answers[0]}」</div>`;
+        } else {
+          h+=`<span class="review-ans neutral">→ 「${ans.value}」</span>`;
+        }
+      }
+      h+=`</div>`;
+    });
+  }
+
+  // Match answers
+  if(a.answers?.match?.length){
+    h+=`<div class="review-section-title">④ Match</div>`;
+    a.answers.match.forEach((pair,i)=>{
+      const left=D.match[pair.leftId]; const right=D.match[pair.rightId];
+      if(!left)return;
+      const correct=pair.leftId===pair.rightId;
+      h+=`<div class="review-q" style="display:flex;align-items:center;gap:10px;">`;
+      h+=`<div style="flex:1;font-size:12px;">${left.left.ja} <span style="color:var(--gray);font-style:italic;font-size:10px;">${left.left.rom}</span></div>`;
+      h+=`<div style="font-size:14px;">${showFeedback?(correct?'✅':'❌'):'→'}</div>`;
+      h+=`<div style="flex:1;font-size:12px;">${pair.rightText||''}</div>`;
+      if(showFeedback&&!correct&&right) h+=`<div style="font-size:11px;color:var(--green);">✅ ${D.match[pair.leftId]?.right||''}</div>`;
+      h+=`</div>`;
+    });
+  }
+
+  el.innerHTML=h;
+}
+
+function closeReview(){
+  document.getElementById('reviewPanel').style.display='none';
+}
+
+/* ── Apply feature flags to DOM ── */
+function applyFeatFlags(){
+  const legendBox=document.getElementById('legendBox');
+  if(legendBox) legendBox.style.display=feat('fLegend')?'':'none';
+  const progWrap=document.querySelector('.prog-wrap');
+  if(progWrap) progWrap.style.display=feat('fProgress')?'':'none';
+  const stabH=document.getElementById('stabH');
+  if(stabH) stabH.style.display=feat('fHistory')?'':'none';
+}
+
+/* ══════════════════════════════════════
+   EDITOR
+══════════════════════════════════════ */
+function edTab(i){
+  document.querySelectorAll('.ed-tab').forEach((b,j)=>b.classList.toggle('active',j===i));
+  document.querySelectorAll('.ed-sec').forEach((s,j)=>s.classList.toggle('active',j===i));
+}
+function renderEditor(){renderSecManager();renderEdTF();renderEdMC();renderEdFill();renderEdMatch();}
+
+/* ── Section Manager ── */
+function renderSecManager(){
+  const el=document.getElementById('secManager');
+  const TYPES={tf:'○✕ True/False',mc:'Choose',fill:'Fill in blank',match:'Matching'};
+  el.innerHTML=D.sections.map((s,i)=>`
+  <div class="sec-item" id="sit${i}">
+    <div class="sec-item-head" onclick="toggleSecBody(${i})">
+      <span class="sec-drag">☰</span>
+      <span class="sec-item-label">${s.badge} — ${s.title.slice(0,30)}</span>
+      <span class="sec-type-badge">${TYPES[s.type]||s.type}</span>
+      <div class="sec-actions">
+        <button class="btn-sec-up" onclick="event.stopPropagation();moveSec(${i},-1)" title="Move up">↑</button>
+        <button class="btn-sec-dn" onclick="event.stopPropagation();moveSec(${i},1)" title="Move down">↓</button>
+        <button class="btn-sec-del" onclick="event.stopPropagation();delSec(${i})">✕</button>
+      </div>
+    </div>
+    <div class="sec-item-body" id="sib${i}">
+      <label class="ed">Badge</label>
+      <input class="ed" id="sbadge${i}" value="${s.badge}" oninput="D.sections[${i}].badge=this.value">
+      <label class="ed">Title</label>
+      <input class="ed" id="stitle${i}" value="${s.title}" oninput="D.sections[${i}].title=this.value">
+      <label class="ed">Instruction (Japanese)</label>
+      <textarea class="ed" id="sinstr${i}" rows="2" oninput="D.sections[${i}].instr=this.value">${s.instr}</textarea>
+      <label class="ed">Romaji</label>
+      <input class="ed" id="srom${i}" value="${s.rom}" oninput="D.sections[${i}].rom=this.value">
+      <label class="ed">English</label>
+      <input class="ed" id="seng${i}" value="${s.eng}" oninput="D.sections[${i}].eng=this.value">
+      <label class="ed" style="margin-top:12px;">Section type</label>
+      <div class="sec-type-picker">
+        ${Object.entries(TYPES).map(([k,v])=>`<button class="type-btn ${s.type===k?'active-type':''}" onclick="setSecType(${i},'${k}')">${v}</button>`).join('')}
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function toggleSecBody(i){
+  const b=document.getElementById('sib'+i);
+  if(b) b.classList.toggle('open');
+}
+function setSecType(i,type){
+  D.sections[i].type=type;
+  renderSecManager();
+}
+function moveSec(i,dir){
+  const j=i+dir;
+  if(j<0||j>=D.sections.length)return;
+  [D.sections[i],D.sections[j]]=[D.sections[j],D.sections[i]];
+  renderSecManager();
+}
+function delSec(i){
+  if(D.sections.length<=1){toast('⚠️ At least 1 section required');return;}
+  D.sections.splice(i,1);
+  renderSecManager();
+}
+function addSection(type){
+  const TITLES={tf:'○か✕か？ — True or False?',mc:'えらんでください — Choose',fill:'ことばをかいてください',match:'むすんでください — Match'};
+  const n=D.sections.length+1;
+  D.sections.push({id:'s'+Date.now(),type,badge:'PART '+n,title:TITLES[type],instr:'',rom:'',eng:''});
+  renderSecManager();
+  toast('✅ Section added');
+}
+
+/* ── TF Editor ── */
+function renderEdTF(){
+  document.getElementById('edTfList').innerHTML=D.tf.map((q,i)=>`
+  <div class="ed-card">
+    <div class="ed-q-head"><span class="ed-q-num">Q${i+1}</span><button class="btn-rm" onclick="rmTF(${i})">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="etfja${i}">${q.ja}</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item">${miniTog('etfsr'+i,q.showRom,`D.tf[${i}].showRom=this.checked`)} Romaji</div>
+      <div class="q-tog-item">${miniTog('etfse'+i,q.showEng,`D.tf[${i}].showEng=this.checked`)} English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="etfrom${i}" value="${q.rom}">
+    <label class="ed">English</label><input class="ed" id="etfeng${i}" value="${q.eng}">
+    ${imgWidget('tf.'+i+'.img',q.img,'Image')}
+    <label class="ed">Answer</label>
+    <div class="tf-answers">
+      <button class="tf-ed-btn ${q.answer?'sel':''}" onclick="setTFAns(${i},true)">○ はい</button>
+      <button class="tf-ed-btn ${!q.answer?'sel':''}" onclick="setTFAns(${i},false)">✕ いいえ</button>
+    </div>
+  </div>`).join('');}
+function setTFAns(i,v){D.tf[i].answer=v;renderEdTF();}
+function rmTF(i){colTF();D.tf.splice(i,1);renderEdTF();}
+function edAddTF(){colTF();D.tf.push({id:'tf'+Date.now(),ja:'',rom:'',eng:'',answer:true,img:null,showRom:true,showEng:true});renderEdTF();}
+function colTF(){D.tf=D.tf.map((q,i)=>({...q,ja:document.getElementById('etfja'+i)?.value||q.ja,rom:document.getElementById('etfrom'+i)?.value||q.rom,eng:document.getElementById('etfeng'+i)?.value||q.eng}));}
+
+/* ── MC Editor ── */
+function renderEdMC(){
+  document.getElementById('edMcList').innerHTML=D.mc.map((q,qi)=>`
+  <div class="ed-card">
+    <div class="ed-q-head"><span class="ed-q-num">Q${qi+1}</span><button class="btn-rm" onclick="rmMC(${qi})">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="emcja${qi}">${q.ja}</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item">${miniTog('emcsr'+qi,q.showRom,`D.mc[${qi}].showRom=this.checked`)} Romaji</div>
+      <div class="q-tog-item">${miniTog('emcse'+qi,q.showEng,`D.mc[${qi}].showEng=this.checked`)} English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="emcrom${qi}" value="${q.rom}">
+    <label class="ed">English</label><input class="ed" id="emceng${qi}" value="${q.eng}">
+    ${imgWidget('mc.'+qi+'.img',q.img,'Question image')}
+    <label class="ed" style="margin-top:12px;">Options <small>(✓=correct)</small></label>
+    <div class="opts-list">
+      ${q.options.map((o,oi)=>`
+      <div class="opt-row">
+        <span class="opt-lbl">${String.fromCharCode(97+oi)})</span>
+        <div class="opt-fields">
+          <input class="ed" id="eoptja${qi}_${oi}" value="${o.ja}">
+          <input class="ed" id="eoptrom${qi}_${oi}" value="${o.rom}" placeholder="romaji" style="font-size:11px;">
+          ${imgWidget('mc.'+qi+'.options.'+oi+'.img',o.img,'Option image')}
+        </div>
+        <button class="opt-cor ${o.correct?'yes':''}" onclick="togOpt(${qi},${oi})">✓</button>
+        <button class="btn-del" onclick="rmOpt(${qi},${oi})">✕</button>
+      </div>`).join('')}
+    </div>
+    <button class="btn-add-item" onclick="addOpt(${qi})">+ option</button>
+  </div>`).join('');}
+function togOpt(qi,oi){colMC();D.mc[qi].options[oi].correct=!D.mc[qi].options[oi].correct;renderEdMC();}
+function rmOpt(qi,oi){colMC();D.mc[qi].options.splice(oi,1);renderEdMC();}
+function addOpt(qi){colMC();D.mc[qi].options.push({ja:'',rom:'',correct:false,img:null});renderEdMC();}
+function rmMC(qi){colMC();D.mc.splice(qi,1);renderEdMC();}
+function edAddMC(){colMC();D.mc.push({id:'mc'+Date.now(),ja:'',rom:'',eng:'',multi:false,img:null,showRom:true,showEng:true,options:[{ja:'',rom:'',correct:false,img:null},{ja:'',rom:'',correct:true,img:null}]});renderEdMC();}
+function colMC(){D.mc=D.mc.map((q,qi)=>({...q,ja:document.getElementById('emcja'+qi)?.value||q.ja,rom:document.getElementById('emcrom'+qi)?.value||q.rom,eng:document.getElementById('emceng'+qi)?.value||q.eng,options:q.options.map((o,oi)=>({...o,ja:document.getElementById('eoptja'+qi+'_'+oi)?.value||o.ja,rom:document.getElementById('eoptrom'+qi+'_'+oi)?.value||o.rom}))}))}
+
+/* ── Fill Editor ── */
+function renderEdFill(){
+  document.getElementById('edFillList').innerHTML=D.fill.map((q,i)=>`
+  <div class="ed-card">
+    <div class="ed-q-head"><span class="ed-q-num">Q${i+1}</span><button class="btn-rm" onclick="rmFill(${i})">✕</button></div>
+    <label class="ed">Japanese</label><textarea class="ed" id="efja${i}">${q.ja}</textarea>
+    <div class="q-toggles">
+      <div class="q-tog-item">${miniTog('efsr'+i,q.showRom,`D.fill[${i}].showRom=this.checked`)} Romaji</div>
+      <div class="q-tog-item">${miniTog('efse'+i,q.showEng,`D.fill[${i}].showEng=this.checked`)} English</div>
+    </div>
+    <label class="ed">Romaji</label><input class="ed" id="efrom${i}" value="${q.rom}">
+    <label class="ed">English</label><input class="ed" id="efeng${i}" value="${q.eng}">
+    ${imgWidget('fill.'+i+'.img',q.img,'Image')}
+    <label class="ed">Hints</label>
+    <div class="fill-hints">${q.hints.map((h,hi)=>`<div class="hint-row"><input class="ed" id="ehjа${i}_${hi}" value="${h.ja}" placeholder="ひらがな"><input class="ed" id="ehrom${i}_${hi}" value="${h.rom}" placeholder="romaji"><button class="btn-del" onclick="rmHint(${i},${hi})">✕</button></div>`).join('')}</div>
+    <button class="btn-add-item" onclick="addHint(${i})">+ hint</button>
+    <label class="ed">Accepted answers</label>
+    <div class="ans-list">${q.answers.map((a,ai)=>`<div class="ans-row"><input class="ed" id="eans${i}_${ai}" value="${a}"><button class="btn-del" onclick="rmAns(${i},${ai})">✕</button></div>`).join('')}</div>
+    <button class="btn-add-item" onclick="addAns(${i})">+ answer</button>
+  </div>`).join('');}
+function colFill(){D.fill=D.fill.map((q,i)=>({...q,ja:document.getElementById('efja'+i)?.value||q.ja,rom:document.getElementById('efrom'+i)?.value||q.rom,eng:document.getElementById('efeng'+i)?.value||q.eng,hints:q.hints.map((h,hi)=>({ja:document.getElementById('ehjа'+i+'_'+hi)?.value||h.ja,rom:document.getElementById('ehrom'+i+'_'+hi)?.value||h.rom})),answers:q.answers.map((a,ai)=>document.getElementById('eans'+i+'_'+ai)?.value||a)}))}
+function addHint(i){colFill();D.fill[i].hints.push({ja:'',rom:''});renderEdFill();}
+function rmHint(i,hi){colFill();D.fill[i].hints.splice(hi,1);renderEdFill();}
+function addAns(i){colFill();D.fill[i].answers.push('');renderEdFill();}
+function rmAns(i,ai){colFill();D.fill[i].answers.splice(ai,1);renderEdFill();}
+function rmFill(i){colFill();D.fill.splice(i,1);renderEdFill();}
+function edAddFill(){colFill();D.fill.push({id:'f'+Date.now(),ja:'',rom:'',eng:'',img:null,showRom:true,showEng:true,hints:[{ja:'',rom:''}],answers:['']});renderEdFill();}
+
+/* ── Match Editor ── */
+function renderEdMatch(){
+  document.getElementById('edMatchList').innerHTML=D.match.map((p,i)=>`
+  <div class="ed-card">
+    <div class="ed-q-head"><span class="ed-q-num">Pair ${i+1}</span><button class="btn-rm" onclick="rmMatch(${i})">✕</button></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">JP</span><input class="ed" id="emja${i}" value="${p.left.ja}"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">RM</span><input class="ed" id="emrom${i}" value="${p.left.rom}"></div>
+    ${imgWidget('match.'+i+'.left.img',p.left.img,'Left image')}
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;"><span style="font-size:11px;color:var(--gray);min-width:22px;">EN</span><input class="ed" id="emen${i}" value="${p.right}"></div>
+  </div>`).join('');}
+function colMatch(){D.match=D.match.map((p,i)=>({...p,left:{...p.left,ja:document.getElementById('emja'+i)?.value||p.left.ja,rom:document.getElementById('emrom'+i)?.value||p.left.rom},right:document.getElementById('emen'+i)?.value||p.right}))}
+function rmMatch(i){colMatch();D.match.splice(i,1);renderEdMatch();}
+function edAddMatch(){colMatch();D.match.push({id:'m'+Date.now(),left:{ja:'',rom:'',img:null},right:''});renderEdMatch();}
+
+/* ── Collect all ── */
+function colAll(){colTF();colMC();colFill();colMatch();}
+
+/* ── Save / Apply ── */
+async function saveImgs(){
+  // Save images silently — never throw, never block other saves
+  try{
+    const entries = Object.entries(imgStore);
+    if(entries.length===0) return;
+
+    // Try saving all images first
+    const full = JSON.stringify(imgStore);
+    if(full.length < 4000000){
+      await store.set(IKEY, full);
+      return;
+    }
+
+    // Too large — save only images currently referenced in D
+    const used = new Set();
+    const scan = o => {
+      if(!o || typeof o !== 'object') return;
+      if('img' in o && o.img) used.add(o.img);
+      Object.values(o).forEach(v => { if(Array.isArray(v)) v.forEach(scan); else if(v && typeof v === 'object') scan(v); });
+    };
+    scan(D);
+    const trimmed = {};
+    used.forEach(id => { if(imgStore[id]) trimmed[id] = imgStore[id]; });
+
+    const trimStr = JSON.stringify(trimmed);
+    if(trimStr.length < 4000000){
+      await store.set(IKEY, trimStr);
+    }
+    // If still too large — skip silently, data saves fine without images
+  } catch(e){ /* silent — images are optional */ }
+}
+
+async function edSave(){
+  colAll();
+  let dataOK = false, designOK = false;
+
+  // 1. Save questions data
+  try{
+    await store.set(DKEY, JSON.stringify(D));
+    dataOK = true;
+  }catch(e){ console.error('Data save error:', e); }
+
+  // 2. Save images silently (never blocks)
+  await saveImgs();
+
+  // 3. Save design independently
+  try{
+    const ds = collectDesign();
+    await store.set(DSKEY, JSON.stringify(ds));
+    designOK = true;
+  }catch(e){ console.error('Design save error:', e); }
+
+  if(dataOK && designOK){
+    toast('💾 Saved!');
+  } else if(dataOK){
+    toast('💾 Data saved! (design error)');
+  } else {
+    toast('⚠️ Save failed — please try again');
+  }
+}
+
+async function edApply(){
+  colAll();
+
+  // Save everything independently
+  try{ await store.set(DKEY, JSON.stringify(D)); }catch(e){}
+  await saveImgs();
+  try{
+    const ds = collectDesign();
+    await store.set(DSKEY, JSON.stringify(ds));
+  }catch(e){}
+  try{ await store.delete(SKEY); }catch(e){}
+
+  buildExercise();
+  switchView('exercise');
+  goSec(0);
+  toast('✅ Applied & Saved!');
+}
+
+function exportHTML(){
+  colAll();
+  const ds = collectDesign();
+
+  // Show modal instead of toast
+  const modal = document.createElement('div');
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  modal.innerHTML=`<div style="background:white;border-radius:16px;padding:28px 24px;max-width:320px;width:90%;text-align:center;">
+    <div style="font-size:36px;margin-bottom:10px;">📤</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Export & Share</div>
+    <div style="font-size:12px;color:#888;margin-bottom:18px;line-height:1.7;">This will download a file with all your edits baked in. Upload it to Netlify and everyone sees your version.</div>
+    <button id="exportConfirm" style="width:100%;background:#8e44ad;color:white;border:none;border-radius:10px;padding:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;">⬇ Download now</button>
+    <button onclick="this.closest('div').parentNode.remove()" style="width:100%;background:none;border:1px solid #ddd;border-radius:10px;padding:10px;font-family:inherit;font-size:13px;color:#888;cursor:pointer;">Cancel</button>
+  </div>`;
+  document.body.appendChild(modal);
+
+  document.getElementById('exportConfirm').onclick = function(){
+    this.textContent = '⏳ Building...';
+    this.disabled = true;
+
+    // Switch to exercise view and RESET it completely
+    switchView('exercise');
+    // Clear exRender so exported file doesn't have stale HTML
+    document.getElementById('exRender').innerHTML = '';
+    document.getElementById('secTabs').innerHTML = '';
+    // Rebuild exercise fresh — no answered state
+    initExState();
+    buildExercise();
+    goSec(0);
+    document.querySelectorAll('.sec-tab').forEach((t,i)=>{
+      t.classList.toggle('active',i===0);
+      t.classList.remove('done');
+    });
+
+    // Wait for DOM to fully update before capturing
+    setTimeout(()=>{
+      try{
+        // Build data injection — small and fast
+        const dataScript =
+          '\n
+
+
+<div style="position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.6); z-index: 9999; display: flex; align-items: center; justify-content: center;"><div style="background:white;border-radius:16px;padding:28px 24px;max-width:320px;width:90%;text-align:center;">
+    <div style="font-size:36px;margin-bottom:10px;">📤</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Export &amp; Share</div>
+    <div style="font-size:12px;color:#888;margin-bottom:18px;line-height:1.7;">This will download a file with all your edits baked in. Upload it to Netlify and everyone sees your version.</div>
+    <button id="exportConfirm" style="width:100%;background:#8e44ad;color:white;border:none;border-radius:10px;padding:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;" disabled="">⏳ Building...</button>
+    <button onclick="this.closest('div').parentNode.remove()" style="width:100%;background:none;border:1px solid #ddd;border-radius:10px;padding:10px;font-family:inherit;font-size:13px;color:#888;cursor:pointer;">Cancel</button>
+  </div></div></body></html></script></body></html>

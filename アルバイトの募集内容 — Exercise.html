@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>アルバイトの募集内容 — Exercise</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ── EXACT IRODORI MATCH ── */
+  :root {
+    --bg:            #f5ede4;   /* warm cream page background */
+    --card:          #ffffff;
+    --card-border:   #e8e0d8;
+    --ink:           #1a1a1a;
+    --ink-soft:      #888078;
+    --accent:        #c8522a;   /* irodori orange-red */
+    --accent-soft:   #f5ede4;
+    --hero-bg:       #c8522a;   /* big header banner */
+    --hero-text:     #ffffff;
+    --instr-bg:      #dde8f0;   /* pale blue instruction box */
+    --furigana:      #c8522a;   /* red furigana */
+    --romaji:        #c8522a;   /* italic romaji also orange */
+    --en-color:      #888078;
+    --correct:       #3a7d44;
+    --correct-bg:    #dff0e4;
+    --wrong:         #c0392b;
+    --wrong-bg:      #fae0de;
+    --tab-active:    #c8522a;
+    --tab-inactive:  #555;
+    --progress-bar:  #d4a57a;   /* tan progress track */
+    --score-color:   #888078;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── TOP BAR (📝 Exercise  🎒 Teacher) ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid var(--card-border);
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .topbar a { text-decoration: none; color: inherit; }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    text-align: center;
+    padding: 28px 24px 24px;
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .hero-subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--progress-bar);
+    height: 6px;
+    position: relative;
+  }
+  .progress-fill {
+    background: var(--accent);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s;
+  }
+
+  /* ── TAB NAV ── */
+  .tab-nav-wrap {
+    background: #fff;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  nav.tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding: 0;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    padding: 14px 18px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tab-inactive);
+    font-family: inherit;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+    letter-spacing: 0.04em;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active {
+    color: var(--tab-active);
+    border-bottom-color: var(--tab-active);
+    font-weight: 600;
+  }
+  .tab-score {
+    font-size: 13px;
+    color: var(--score-color);
+    font-weight: 500;
+    white-space: nowrap;
+    padding-left: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 16px 80px;
+  }
+
+  /* ── PAST RESULTS ── */
+  .past-results {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .past-results .pr-title {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .past-results .pr-title ruby rt { color: var(--furigana); font-size: 9px; }
+  .past-results .pr-empty {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .past-results ul {
+    margin: 4px 0 10px;
+    padding-left: 18px;
+    font-size: 13px;
+  }
+  .past-results ul li { margin-bottom: 2px; }
+  .past-results button.clear {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .past-results button.clear:hover { background: var(--bg); }
+
+  /* ── LEGEND ── */
+  .legend {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .legend .red { color: var(--furigana); font-weight: 600; }
+  .legend .it  { font-style: italic; }
+
+  /* ── PART HEADER ── */
+  .part-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .part-pill {
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  .part-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .part-title .en {
+    color: var(--ink-soft);
+    font-weight: 400;
+    font-size: 18px;
+    margin-left: 4px;
+  }
+
+  /* ── INSTRUCTION BOX ── */
+  .instr {
+    background: var(--instr-bg);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .instr .jp  { color: var(--ink); font-size: 14px; }
+  .instr .ro  { color: var(--romaji); font-style: italic; font-size: 13px; margin-top: 3px; }
+  .instr .en  { color: var(--en-color); font-size: 12.5px; margin-top: 2px; }
+
+  /* ── FURIGANA / ROMAJI ── */
+  ruby rt {
+    color: var(--furigana);
+    font-size: 10px;
+    font-weight: 400;
+  }
+  .romaji {
+    color: var(--romaji);
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .english {
+    color: var(--en-color);
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .qcard {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .qlabel {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  /* furigana shown above kanji in qcard as a separate small line */
+  .qfuri {
+    color: var(--furigana);
+    font-size: 11px;
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .qtext {
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.75;
+  }
+
+  /* ── TF BUTTONS ── */
+  .tf-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .tf-btn {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s, border-color 0.12s, transform 0.06s;
+  }
+  .tf-btn:hover:not(.locked) { background: var(--bg); border-color: #ccc; }
+  .tf-btn:active:not(.locked) { transform: scale(0.97); }
+  .tf-btn .mark  { font-size: 22px; font-weight: 600; color: var(--ink); }
+  .tf-btn .label { font-size: 14px; color: var(--ink); margin-top: 5px; }
+  .tf-btn .ro    { font-size: 11px; color: var(--ink-soft); font-style: italic; margin-top: 2px; }
+  .tf-btn.correct { background: var(--correct-bg); border-color: var(--correct); }
+  .tf-btn.wrong   { background: var(--wrong-bg);   border-color: var(--wrong); }
+
+  /* ── MC BUTTONS ── */
+  .mc-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .mc-btn {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background 0.12s, border-color 0.12s;
+    line-height: 1.5;
+  }
+  /* hide the letter bubble — irodori uses a) b) inline */
+  .mc-btn .letter { display: none; }
+  .mc-btn:hover:not(.locked) { background: var(--bg); }
+  .mc-btn.correct { background: var(--correct-bg); border-color: var(--correct); }
+  .mc-btn.wrong   { background: var(--wrong-bg);   border-color: var(--wrong); }
+
+  /* ── HINT CHIPS ── */
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .chip {
+    background: transparent;
+    border: 1px solid #b0c4d4;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: default;
+  }
+  .chip .ro { color: var(--ink-soft); font-style: italic; font-size: 11px; margin-left: 5px; }
+
+  /* ── FILL IN ── */
+  .fillin {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .fillin input {
+    width: 100%;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #fafafa;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .fillin input:focus  { border-color: #7aabcc; box-shadow: 0 0 0 3px rgba(122,171,204,.15); }
+  .fillin input.correct { border-color: var(--correct); background: var(--correct-bg); }
+  .fillin input.wrong   { border-color: var(--wrong);   background: var(--wrong-bg); }
+  .fillin button.check {
+    align-self: flex-start;
+    background: #4a85b5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.12s;
+  }
+  .fillin button.check:hover { background: #3a70a0; }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    display: none;
+    font-weight: 500;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--correct-bg); color: var(--correct); }
+  .feedback.no { background: var(--wrong-bg);   color: var(--wrong); }
+
+  /* ── MATCHING ── */
+  .match-wrap {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .match-col h4 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .match-tile {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.12s, background 0.12s, transform 0.06s;
+    user-select: none;
+    font-size: 15px;
+  }
+  .match-tile:hover:not(.matched) { background: var(--bg); border-color: #ccc; }
+  .match-tile.selected { border-color: var(--accent); background: #fdf1ec; }
+  .match-tile.matched  { background: var(--correct-bg); border-color: var(--correct); cursor: default; opacity: 0.65; }
+  .match-tile.flash-wrong { animation: shake 0.28s; border-color: var(--wrong); background: var(--wrong-bg); }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25%      { transform: translateX(-5px); }
+    75%      { transform: translateX(5px); }
+  }
+  .match-tile .ro { color: var(--ink-soft); font-style: italic; font-size: 11px; margin-top: 3px; }
+
+  /* ── JOB AD CARD ── */
+  .ad-card {
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .ad-card h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .ad-card .tag {
+    display: inline-block;
+    background: var(--wrong);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .ad-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+  .ad-card th, .ad-card td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f0ebe4;
+    vertical-align: top;
+  }
+  .ad-card th {
+    color: var(--ink-soft);
+    font-weight: 600;
+    width: 30%;
+    white-space: nowrap;
+  }
+  .ad-card tr:last-child th,
+  .ad-card tr:last-child td { border-bottom: none; }
+  .ad-card .intro { color: var(--ink-soft); font-size: 13.5px; margin-bottom: 4px; }
+
+  /* ── TAB CONTENT ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadein 0.2s ease-out; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+
+  /* ── SCORE SUMMARY ── */
+  .score-summary {
+    background: #fdf1ec;
+    border: 1px solid #e8c9b8;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--ink);
+    text-align: center;
+    font-weight: 500;
+  }
+  .score-summary strong { color: var(--accent); font-size: 16px; }
+  .score-summary button {
+    margin-left: 12px;
+    background: #fff;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    transition: background 0.12s;
+  }
+  .score-summary button:hover { background: var(--bg); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span>📝 Exercise</span>
+</div>
+
+<div class="hero">
+  <div class="hero-label">A2 LEVEL · カフェ「ひまわり」</div>
+  <div class="hero-title">🗞 アルバイトの<ruby>募集<rt>ぼしゅう</rt></ruby><ruby>内容<rt>ないよう</rt></ruby> — 練習</div>
+  <div class="hero-subtitle">Understanding part-time job postings</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-fill" id="progress-fill"></div>
+</div>
+
+<div class="tab-nav-wrap">
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="t1">PART 1</button>
+    <button data-tab="t2">PART 2</button>
+    <button data-tab="t3">PART 3</button>
+    <button data-tab="t4">PART 4</button>
+    <button data-tab="t5">📊</button>
+  </nav>
+  <div class="tab-score" id="global-score">0 / 0</div>
+</div>
+
+<div class="app">
+
+  <!-- ========================== PART 1 ========================== -->
+  <section class="tab-content active" id="t1">
+
+    <div class="past-results">
+      <div class="pr-title">📊 <ruby>過去<rt>かこ</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby> — Past Results</div>
+      <div class="pr-content" data-history="t1">
+        <div class="pr-empty">No records yet.</div>
+      </div>
+      <button class="clear" onclick="clearHistory('t1')">🗑 Clear history</button>
+    </div>
+
+    <div class="legend">
+      📖 Legend: <span class="red">red = furigana</span> &nbsp; <span class="it">italic = romaji</span>
+    </div>
+
+    <div class="ad-card">
+      <h3><span class="tag">急募</span>カフェ「ひまわり」スタッフ<ruby>募集<rt>ぼしゅう</rt></ruby></h3>
+      <div class="intro">つくば<ruby>駅<rt>えき</rt></ruby>から<ruby>徒歩<rt>とほ</rt></ruby>3<ruby>分<rt>ふん</rt></ruby>。<ruby>明<rt>あか</rt></ruby>るいスタッフを<ruby>探<rt>さが</rt></ruby>しています！</div>
+      <table>
+        <tr><th><ruby>時給<rt>じきゅう</rt></ruby></th><td>1,100<ruby>円<rt>えん</rt></ruby>（22<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby> 1,375<ruby>円<rt>えん</rt></ruby>）</td></tr>
+        <tr><th><ruby>勤務<rt>きんむ</rt></ruby><ruby>時間<rt>じかん</rt></ruby></th><td>7:00〜23:00（シフト<ruby>制<rt>せい</rt></ruby>、1<ruby>日<rt>にち</rt></ruby>4<ruby>時間<rt>じかん</rt></ruby>〜OK）</td></tr>
+        <tr><th><ruby>勤務<rt>きんむ</rt></ruby><ruby>日数<rt>にっすう</rt></ruby></th><td><ruby>週<rt>しゅう</rt></ruby>2<ruby>日<rt>にち</rt></ruby>〜OK（<ruby>土日<rt>どにち</rt></ruby>できる<ruby>方<rt>かた</rt></ruby><ruby>歓迎<rt>かんげい</rt></ruby>）</td></tr>
+        <tr><th><ruby>応募<rt>おうぼ</rt></ruby><ruby>資格<rt>しかく</rt></ruby></th><td>18<ruby>歳<rt>さい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>／<ruby>未経験<rt>みけいけん</rt></ruby><ruby>歓迎<rt>かんげい</rt></ruby>／<ruby>留学生<rt>りゅうがくせい</rt></ruby>OK（<ruby>日本語<rt>にほんご</rt></ruby>N3<ruby>以上<rt>いじょう</rt></ruby>）</td></tr>
+        <tr><th><ruby>待遇<rt>たいぐう</rt></ruby></th><td><ruby>交通費<rt>こうつうひ</rt></ruby><ruby>全額<rt>ぜんがく</rt></ruby><ruby>支給<rt>しきゅう</rt></ruby>／まかない<ruby>付<rt>つ</rt></ruby>き／<ruby>制服<rt>せいふく</rt></ruby><ruby>貸与<rt>たいよ</rt></ruby></td></tr>
+        <tr><th><ruby>応募<rt>おうぼ</rt></ruby><ruby>方法<rt>ほうほう</rt></ruby></th><td><ruby>電話<rt>でんわ</rt></ruby>またはメール</td></tr>
+        <tr><th><ruby>締切<rt>しめきり</rt></ruby></th><td>2026<ruby>年<rt>ねん</rt></ruby>6<ruby>月<rt>がつ</rt></ruby>30<ruby>日<rt>にち</rt></ruby></td></tr>
+      </table>
+    </div>
+
+    <div class="part-header">
+      <span class="part-pill">PART 1</span>
+      <span class="part-title">○か×か？ <span class="en">— True or False?</span></span>
+    </div>
+    <div class="instr">
+      <div class="jp"><ruby>文<rt>ぶん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでください。<ruby>正<rt>ただ</rt></ruby>しいときは「○」、<ruby>正<rt>ただ</rt></ruby>しくないときは「×」をおしてください。</div>
+      <div class="ro">bun wo yonde kudasai. tadashii toki wa "maru", tadashikunai toki wa "batsu" wo oshite kudasai.</div>
+      <div class="en">Read the sentence. Press ○ if true, × if false.</div>
+    </div>
+
+    <div id="tf-questions"></div>
+    <div class="score-summary" id="tf-score" style="display:none;"></div>
+  </section>
+
+  <!-- ========================== PART 2 ========================== -->
+  <section class="tab-content" id="t2">
+
+    <div class="past-results">
+      <div class="pr-title">📊 <ruby>過去<rt>かこ</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby> — Past Results</div>
+      <div class="pr-content" data-history="t2"><div class="pr-empty">No records yet.</div></div>
+      <button class="clear" onclick="clearHistory('t2')">🗑 Clear history</button>
+    </div>
+
+    <div class="legend">📖 Legend: <span class="red">red = furigana</span> &nbsp; <span class="it">italic = romaji</span></div>
+
+    <div class="part-header">
+      <span class="part-pill">PART 2</span>
+      <span class="part-title">えらんでください <span class="en">— Choose the answer</span></span>
+    </div>
+    <div class="instr">
+      <div class="jp"><ruby>募集<rt>ぼしゅう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、ただしいこたえをえらんでください。</div>
+      <div class="ro">boshuu wo yonde, tadashii kotae wo erande kudasai.</div>
+      <div class="en">Read the job ad above (Tab ①) and choose the correct answer.</div>
+    </div>
+
+    <div id="mc-questions"></div>
+    <div class="score-summary" id="mc-score" style="display:none;"></div>
+  </section>
+
+  <!-- ========================== PART 3 ========================== -->
+  <section class="tab-content" id="t3">
+
+    <div class="past-results">
+      <div class="pr-title">📊 <ruby>過去<rt>かこ</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby> — Past Results</div>
+      <div class="pr-content" data-history="t3"><div class="pr-empty">No records yet.</div></div>
+      <button class="clear" onclick="clearHistory('t3')">🗑 Clear history</button>
+    </div>
+
+    <div class="legend">📖 Legend: <span class="red">red = furigana</span> &nbsp; <span class="it">italic = romaji</span></div>
+
+    <div class="part-header">
+      <span class="part-pill">PART 3</span>
+      <span class="part-title">ことばをかいてください <span class="en">— Fill in</span></span>
+    </div>
+    <div class="instr">
+      <div class="jp">ひらがなでかいてください。ヒントをつかってもいいです。</div>
+      <div class="ro">hiragana de kaite kudasai.</div>
+      <div class="en">Write in hiragana. You may use the hint chips.</div>
+    </div>
+
+    <div id="fill-questions"></div>
+    <div class="score-summary" id="fill-score" style="display:none;"></div>
+  </section>
+
+  <!-- ========================== PART 4 ========================== -->
+  <section class="tab-content" id="t4">
+
+    <div class="past-results">
+      <div class="pr-title">📊 <ruby>過去<rt>かこ</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby> — Past Results</div>
+      <div class="pr-content" data-history="t4"><div class="pr-empty">No records yet.</div></div>
+      <button class="clear" onclick="clearHistory('t4')">🗑 Clear history</button>
+    </div>
+
+    <div class="legend">📖 Legend: <span class="red">red = furigana</span> &nbsp; <span class="it">italic = romaji</span></div>
+
+    <div class="part-header">
+      <span class="part-pill">PART 4</span>
+      <span class="part-title">むすんでください <span class="en">— Match</span></span>
+    </div>
+    <div class="instr">
+      <div class="jp"><ruby>左<rt>ひだり</rt></ruby>と<ruby>右<rt>みぎ</rt></ruby>をむすんでください。</div>
+      <div class="ro">hidari to migi wo musunde kudasai.</div>
+      <div class="en">Tap a Japanese word, then tap its English meaning.</div>
+    </div>
+
+    <div class="match-wrap">
+      <div class="match-grid">
+        <div class="match-col">
+          <h4>日本語</h4>
+          <div id="match-left"></div>
+        </div>
+        <div class="match-col">
+          <h4>English</h4>
+          <div id="match-right"></div>
+        </div>
+      </div>
+      <div class="score-summary" id="match-score" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- ========================== PART 5 ========================== -->
+  <section class="tab-content" id="t5">
+    <div class="part-header">
+      <span class="part-pill">📊</span>
+      <span class="part-title">きろく <span class="en">— All Past Results</span></span>
+    </div>
+    <div class="instr">
+      <div class="jp">あなたのれんしゅうのきろくです。</div>
+      <div class="en">Your full practice history across all tabs.</div>
+    </div>
+    <div id="all-history"></div>
+    <div style="text-align:center; margin-top:24px;">
+      <button class="clear" style="background:white; border:1px solid var(--card-border); border-radius:6px; padding:8px 18px; cursor:pointer; color:var(--wrong); font-family:inherit;" onclick="clearAllHistory()">🗑 Clear ALL history</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============ DATA ============ */
+
+const TF_QUESTIONS = [
+  { jp: "このカフェは、つくば駅から徒歩3分です。", furigana: [["駅","えき"],["徒歩","とほ"],["分","ふん"]], ro: "kono kafe wa, Tsukuba-eki kara toho 3-pun desu.", en: "This cafe is 3 minutes on foot from Tsukuba Station.", answer: true },
+  { jp: "高校生も応募できます。", furigana: [["高校生","こうこうせい"],["応募","おうぼ"]], ro: "koukousei mo oubo dekimasu.", en: "High school students can also apply.", answer: false, explain: "応募資格は「18歳以上」です。高校生は応募できません。" },
+  { jp: "時給は1,100円です。22時からは1,375円になります。", furigana: [["時給","じきゅう"],["円","えん"],["時","じ"]], ro: "jikyuu wa 1,100-en desu. 22-ji kara wa 1,375-en ni narimasu.", en: "Hourly wage is 1,100 yen. From 10pm it becomes 1,375 yen.", answer: true },
+  { jp: "週に1日だけ働きたい人も応募できます。", furigana: [["週","しゅう"],["日","にち"],["働","はたら"],["人","ひと"],["応募","おうぼ"]], ro: "shuu ni 1-nichi dake hatarakitai hito mo oubo dekimasu.", en: "People who only want to work 1 day a week can also apply.", answer: false, explain: "「週2日〜OK」と書いてあります。週1日は応募できません。" },
+  { jp: "交通費は全部、お店がはらってくれます。", furigana: [["交通費","こうつうひ"],["全部","ぜんぶ"],["店","みせ"]], ro: "koutsuuhi wa zenbu, omise ga haratte kuremasu.", en: "The shop pays all of the transportation fee.", answer: true },
+  { jp: "未経験の人は応募できません。", furigana: [["未経験","みけいけん"],["人","ひと"],["応募","おうぼ"]], ro: "mikeiken no hito wa oubo dekimasen.", en: "People with no experience cannot apply.", answer: false, explain: "「未経験歓迎」と書いてあります。経験がなくても大丈夫です。" }
+];
+
+const MC_QUESTIONS = [
+  {
+    jp: "このアルバイトの時給はいくらですか？（昼の時間）",
+    furigana: [["時給","じきゅう"],["昼","ひる"],["時間","じかん"]],
+    ro: "kono arubaito no jikyuu wa ikura desu ka?",
+    en: "How much is the hourly wage (during the day)?",
+    options: ["1,000円", "1,100円", "1,375円", "1,500円"],
+    answer: 1
+  },
+  {
+    jp: "1日に何時間から働けますか？",
+    furigana: [["日","にち"],["何時間","なんじかん"],["働","はたら"]],
+    ro: "1-nichi ni nan-jikan kara hatarakemasu ka?",
+    en: "What is the minimum hours per day you can work?",
+    options: ["2時間〜", "3時間〜", "4時間〜", "6時間〜"],
+    answer: 2
+  },
+  {
+    jp: "留学生が応募するために、必要な日本語のレベルはどれですか？",
+    furigana: [["留学生","りゅうがくせい"],["応募","おうぼ"],["必要","ひつよう"],["日本語","にほんご"]],
+    ro: "ryuugakusei ga oubo suru tame ni, hitsuyou na nihongo no level wa dore desu ka?",
+    en: "What Japanese level do exchange students need to apply?",
+    options: ["N5以上", "N4以上", "N3以上", "N2以上"],
+    answer: 2
+  },
+  {
+    jp: "「まかない付き」とは、どんな意味ですか？",
+    furigana: [["付","つ"],["意味","いみ"]],
+    ro: "\"makanai tsuki\" to wa, donna imi desu ka?",
+    en: "What does \"makanai-tsuki\" mean?",
+    options: [
+      "制服がもらえる / You get a uniform",
+      "ごはんが食べられる / You can eat meals at the shop",
+      "交通費がもらえる / Transportation fee is paid",
+      "ボーナスがもらえる / You get a bonus"
+    ],
+    answer: 1
+  },
+  {
+    jp: "応募の締切はいつですか？",
+    furigana: [["応募","おうぼ"],["締切","しめきり"]],
+    ro: "oubo no shimekiri wa itsu desu ka?",
+    en: "When is the application deadline?",
+    options: ["2026年5月30日", "2026年6月15日", "2026年6月30日", "2026年7月30日"],
+    answer: 2
+  },
+  {
+    jp: "このアルバイトに応募する方法は、つぎのどれですか？",
+    furigana: [["応募","おうぼ"],["方法","ほうほう"]],
+    ro: "kono arubaito ni oubo suru houhou wa, tsugi no dore desu ka?",
+    en: "Which is a way to apply for this job?",
+    options: [
+      "お店に直接行く / Go directly to the shop",
+      "電話かメール / Phone or email",
+      "FAXを送る / Send a fax",
+      "履歴書を郵送する / Mail a resume"
+    ],
+    answer: 1
+  }
+];
+
+const FILL_QUESTIONS = [
+  {
+    sentence: "アルバイトの 〇〇〇 は1,100円です。",
+    furigana: [["円","えん"]],
+    ro: "arubaito no 〇〇〇 wa 1,100-en desu.",
+    en: "The 〇〇〇 of the part-time job is 1,100 yen.",
+    hints: [["じきゅう","jikyuu"],["きんむ","kinmu"],["こうつうひ","koutsuuhi"]],
+    answer: "じきゅう",
+    kanji: "時給"
+  },
+  {
+    sentence: "〇〇〇 歓迎なので、はじめての人も大丈夫です。",
+    furigana: [["歓迎","かんげい"],["人","ひと"],["大丈夫","だいじょうぶ"]],
+    ro: "〇〇〇 kangei nanode, hajimete no hito mo daijoubu desu.",
+    en: "Since 〇〇〇 is welcome, even beginners are fine.",
+    hints: [["みけいけん","mikeiken"],["けいけんしゃ","keikensha"],["がくせい","gakusei"]],
+    answer: "みけいけん",
+    kanji: "未経験"
+  },
+  {
+    sentence: "電車で来る人にも、〇〇〇 がぜんぶもらえます。",
+    furigana: [["電車","でんしゃ"],["来","く"],["人","ひと"]],
+    ro: "densha de kuru hito ni mo, 〇〇〇 ga zenbu moraemasu.",
+    en: "Even people coming by train will get all of their 〇〇〇.",
+    hints: [["こうつうひ","koutsuuhi"],["じきゅう","jikyuu"],["ボーナス","bonus"]],
+    answer: "こうつうひ",
+    kanji: "交通費"
+  },
+  {
+    sentence: "応募の 〇〇〇 は、6月30日です。",
+    furigana: [["応募","おうぼ"],["月","がつ"],["日","にち"]],
+    ro: "oubo no 〇〇〇 wa, 6-gatsu 30-nichi desu.",
+    en: "The application 〇〇〇 is June 30.",
+    hints: [["しめきり","shimekiri"],["きゅうじつ","kyuujitsu"],["やすみ","yasumi"]],
+    answer: "しめきり",
+    kanji: "締切"
+  },
+  {
+    sentence: "1週間に何日 〇〇〇 できますか？",
+    furigana: [["週間","しゅうかん"],["何日","なんにち"]],
+    ro: "1-shuukan ni nan-nichi 〇〇〇 dekimasu ka?",
+    en: "How many days a week can you 〇〇〇 (= work)?",
+    hints: [["きんむ","kinmu"],["やすみ","yasumi"],["おうぼ","oubo"]],
+    answer: "きんむ",
+    kanji: "勤務"
+  },
+  {
+    sentence: "土曜日も日曜日もできる人、〇〇〇！",
+    furigana: [["土曜日","どようび"],["日曜日","にちようび"],["人","ひと"]],
+    ro: "doyoubi mo nichiyoubi mo dekiru hito, 〇〇〇!",
+    en: "People who can work Saturdays and Sundays, 〇〇〇 (= welcome)!",
+    hints: [["かんげい","kangei"],["きんし","kinshi"],["しめきり","shimekiri"]],
+    answer: "かんげい",
+    kanji: "歓迎"
+  }
+];
+
+const MATCH_PAIRS = [
+  { jp: "募集", fu: "ぼしゅう", en: "Recruitment" },
+  { jp: "時給", fu: "じきゅう", en: "Hourly wage" },
+  { jp: "勤務時間", fu: "きんむじかん", en: "Work hours" },
+  { jp: "交通費", fu: "こうつうひ", en: "Transportation fee" },
+  { jp: "未経験", fu: "みけいけん", en: "No experience needed" },
+  { jp: "まかない", fu: "", en: "Employee meals" },
+  { jp: "応募", fu: "おうぼ", en: "Application" },
+  { jp: "締切", fu: "しめきり", en: "Deadline" }
+];
+
+/* ============ STATE ============ */
+
+const STATE = {
+  scores: { t1:{c:0,t:0}, t2:{c:0,t:0}, t3:{c:0,t:0}, t4:{c:0,t:0} },
+  matched: 0,
+  matchSelLeft: null
+};
+
+const HISTORY_KEY = "arubaito_history_v1";
+
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || {}; }
+  catch(e) { return {}; }
+}
+function saveHistory(h) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); }
+  catch(e) {}
+}
+function renderHistory() {
+  const h = loadHistory();
+  ["t1","t2","t3","t4"].forEach(tab => {
+    const el = document.querySelector(`[data-history="${tab}"]`);
+    if (!el) return;
+    const rec = h[tab] || [];
+    if (rec.length === 0) {
+      el.innerHTML = '<div class="pr-empty">No records yet.</div>';
+    } else {
+      el.innerHTML = '<ul>' + rec.slice(-5).reverse().map(r => `<li>${r.date} — <strong>${r.score}/${r.total}</strong></li>`).join('') + '</ul>';
+    }
+  });
+
+  const allEl = document.getElementById("all-history");
+  if (allEl) {
+    const tabs = [["t1","① ○×"],["t2","② えらぶ"],["t3","③ かく"],["t4","④ むすぶ"]];
+    let html = "";
+    tabs.forEach(([k,label]) => {
+      const rec = h[k] || [];
+      html += `<div style="background:white; border:1px solid var(--card-border); border-radius:10px; padding:14px 18px; margin-bottom:12px;">`;
+      html += `<div style="font-weight:600; color:var(--accent); margin-bottom:8px;">${label}</div>`;
+      if (rec.length === 0) {
+        html += '<div style="color:var(--ink-soft); font-style:italic; font-size:13px;">No records yet.</div>';
+      } else {
+        html += '<ul style="margin:0; padding-left:18px; font-size:13px;">';
+        rec.slice(-10).reverse().forEach(r => {
+          html += `<li>${r.date} — <strong>${r.score}/${r.total}</strong></li>`;
+        });
+        html += '</ul>';
+      }
+      html += `</div>`;
+    });
+    allEl.innerHTML = html;
+  }
+}
+function logScore(tab, score, total) {
+  const h = loadHistory();
+  if (!h[tab]) h[tab] = [];
+  const now = new Date();
+  const date = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,"0")}/${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  h[tab].push({ date, score, total });
+  saveHistory(h);
+  renderHistory();
+}
+function clearHistory(tab) {
+  const h = loadHistory();
+  delete h[tab];
+  saveHistory(h);
+  renderHistory();
+}
+function clearAllHistory() {
+  if (!confirm("Clear all practice history?")) return;
+  localStorage.removeItem(HISTORY_KEY);
+  renderHistory();
+}
+
+/* ============ RENDER HELPERS ============ */
+
+function withRuby(text, pairs) {
+  let out = text;
+  (pairs||[]).forEach(([kanji, reading]) => {
+    out = out.split(kanji).join(`<ruby>${kanji}<rt>${reading}</rt></ruby>`);
+  });
+  return out;
+}
+
+/* ============ PART 1: TF ============ */
+
+function renderTF() {
+  const wrap = document.getElementById("tf-questions");
+  wrap.innerHTML = TF_QUESTIONS.map((q, i) => `
+    <div class="qcard" data-i="${i}">
+      <div class="qlabel">Q${String(i+1).padStart(2,"0")}</div>
+      <div class="qtext">${withRuby(q.jp, q.furigana)}</div>
+      <div class="romaji">${q.ro}</div>
+      <div class="english">${q.en}</div>
+      <div class="tf-row">
+        <button class="tf-btn" onclick="answerTF(${i}, true)">
+          <div class="mark">○</div><div class="label">はい</div><div class="ro">hai</div>
+        </button>
+        <button class="tf-btn" onclick="answerTF(${i}, false)">
+          <div class="mark">×</div><div class="label">いいえ</div><div class="ro">iie</div>
+        </button>
+      </div>
+      <div class="feedback" id="tf-fb-${i}"></div>
+    </div>
+  `).join("");
+}
+function answerTF(i, val) {
+  const q = TF_QUESTIONS[i];
+  const card = document.querySelector(`#tf-questions .qcard[data-i="${i}"]`);
+  const btns = card.querySelectorAll(".tf-btn");
+  if (btns[0].classList.contains("locked")) return;
+  btns.forEach(b => b.classList.add("locked"));
+  const correct = (val === q.answer);
+  const chosenIdx = val ? 0 : 1;
+  btns[chosenIdx].classList.add(correct ? "correct" : "wrong");
+  if (!correct) {
+    const correctIdx = q.answer ? 0 : 1;
+    btns[correctIdx].classList.add("correct");
+  }
+  const fb = document.getElementById(`tf-fb-${i}`);
+  fb.classList.add("show", correct ? "ok" : "no");
+  fb.innerHTML = correct
+    ? "✓ せいかい！ Correct."
+    : `✗ ざんねん。 ${q.explain || "Please check the job ad again."}`;
+
+  STATE.scores.t1.c += correct ? 1 : 0;
+  STATE.scores.t1.t += 1;
+  checkTabDone("t1", "tf-score", TF_QUESTIONS.length);
+}
+
+/* ============ PART 2: MC ============ */
+
+function renderMC() {
+  const wrap = document.getElementById("mc-questions");
+  wrap.innerHTML = MC_QUESTIONS.map((q, i) => `
+    <div class="qcard" data-i="${i}">
+      <div class="qlabel">Q${String(i+1).padStart(2,"0")}</div>
+      <div class="qtext">${withRuby(q.jp, q.furigana)}</div>
+      <div class="romaji">${q.ro}</div>
+      <div class="english">${q.en}</div>
+      <div class="mc-options">
+        ${q.options.map((opt, j) => {
+          const letter = String.fromCharCode(97+j); // a, b, c, d
+          return `<button class="mc-btn" onclick="answerMC(${i}, ${j})">
+            <span class="letter">${letter}</span>
+            <span class="mc-opt-text">${letter}) ${opt}</span>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="feedback" id="mc-fb-${i}"></div>
+    </div>
+  `).join("");
+}
+function answerMC(i, j) {
+  const q = MC_QUESTIONS[i];
+  const card = document.querySelector(`#mc-questions .qcard[data-i="${i}"]`);
+  const btns = card.querySelectorAll(".mc-btn");
+  if (btns[0].classList.contains("locked")) return;
+  btns.forEach(b => b.classList.add("locked"));
+  const correct = (j === q.answer);
+  btns[j].classList.add(correct ? "correct" : "wrong");
+  if (!correct) btns[q.answer].classList.add("correct");
+
+  const fb = document.getElementById(`mc-fb-${i}`);
+  fb.classList.add("show", correct ? "ok" : "no");
+  fb.innerHTML = correct
+    ? "✓ せいかい！ Correct."
+    : `✗ ざんねん。 The answer is <strong>${q.options[q.answer]}</strong>.`;
+
+  STATE.scores.t2.c += correct ? 1 : 0;
+  STATE.scores.t2.t += 1;
+  checkTabDone("t2", "mc-score", MC_QUESTIONS.length);
+}
+
+/* ============ PART 3: FILL ============ */
+
+function renderFill() {
+  const wrap = document.getElementById("fill-questions");
+  wrap.innerHTML = FILL_QUESTIONS.map((q, i) => `
+    <div class="qcard" data-i="${i}">
+      <div class="qlabel">Q${String(i+1).padStart(2,"0")}</div>
+      <div class="qtext">${withRuby(q.sentence, q.furigana)}</div>
+      <div class="romaji">${q.ro}</div>
+      <div class="english">${q.en}</div>
+      <div class="chips">
+        ${q.hints.map(h => `<span class="chip">${h[0]}<span class="ro">${h[1]}</span></span>`).join("")}
+      </div>
+      <div class="fillin">
+        <input id="fill-in-${i}" type="text" placeholder="ここにかいてください" />
+        <button class="check" onclick="answerFill(${i})">こたえをみる</button>
+      </div>
+      <div class="feedback" id="fill-fb-${i}"></div>
+    </div>
+  `).join("");
+}
+function answerFill(i) {
+  const q = FILL_QUESTIONS[i];
+  const input = document.getElementById(`fill-in-${i}`);
+  if (input.disabled) return;
+  const val = input.value.trim();
+  const correct = (val === q.answer);
+  input.disabled = true;
+  input.classList.add(correct ? "correct" : "wrong");
+  const fb = document.getElementById(`fill-fb-${i}`);
+  fb.classList.add("show", correct ? "ok" : "no");
+  fb.innerHTML = correct
+    ? `✓ せいかい！ <strong>${q.kanji}（${q.answer}）</strong>`
+    : `✗ ざんねん。 The answer is <strong>${q.kanji}（${q.answer}）</strong>.`;
+
+  STATE.scores.t3.c += correct ? 1 : 0;
+  STATE.scores.t3.t += 1;
+  checkTabDone("t3", "fill-score", FILL_QUESTIONS.length);
+}
+
+/* ============ PART 4: MATCH ============ */
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderMatch() {
+  const leftOrder = shuffle(MATCH_PAIRS.map((_, i) => i));
+  const rightOrder = shuffle(MATCH_PAIRS.map((_, i) => i));
+
+  document.getElementById("match-left").innerHTML = leftOrder.map(idx => {
+    const p = MATCH_PAIRS[idx];
+    const furi = p.fu ? `<div style="color:var(--furigana); font-size:10px;">${p.fu}</div>` : "";
+    return `<div class="match-tile" data-side="L" data-idx="${idx}" onclick="pickMatch(this)">
+      ${furi}<div style="font-size:17px; font-weight:500;">${p.jp}</div>
+      ${p.fu ? `<div class="ro">${toRomaji(p.fu)}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  document.getElementById("match-right").innerHTML = rightOrder.map(idx => {
+    const p = MATCH_PAIRS[idx];
+    return `<div class="match-tile" data-side="R" data-idx="${idx}" onclick="pickMatch(this)">
+      <div style="font-size:15px;">${p.en}</div>
+    </div>`;
+  }).join("");
+
+  STATE.matched = 0;
+  STATE.matchSelLeft = null;
+  STATE.scores.t4 = { c: 0, t: 0 };
+}
+
+function pickMatch(tile) {
+  if (tile.classList.contains("matched")) return;
+  const side = tile.dataset.side;
+  const idx = tile.dataset.idx;
+
+  if (side === "L") {
+    document.querySelectorAll('.match-tile[data-side="L"]').forEach(t => t.classList.remove("selected"));
+    tile.classList.add("selected");
+    STATE.matchSelLeft = tile;
+    return;
+  }
+  if (side === "R" && STATE.matchSelLeft) {
+    const leftIdx = STATE.matchSelLeft.dataset.idx;
+    STATE.scores.t4.t += 1;
+    if (leftIdx === idx) {
+      STATE.matchSelLeft.classList.remove("selected");
+      STATE.matchSelLeft.classList.add("matched");
+      tile.classList.add("matched");
+      STATE.matched++;
+      STATE.scores.t4.c += 1;
+      STATE.matchSelLeft = null;
+      if (STATE.matched === MATCH_PAIRS.length) {
+        const sc = document.getElementById("match-score");
+        sc.style.display = "block";
+        const pct = Math.round(100 * STATE.scores.t4.c / STATE.scores.t4.t);
+        sc.innerHTML = `🎉 ぜんぶできました！ <strong>${STATE.scores.t4.c} / ${STATE.scores.t4.t}</strong> attempts correct (${pct}%) <button onclick="renderMatch(); document.getElementById('match-score').style.display='none';">もういちど</button>`;
+        logScore("t4", STATE.scores.t4.c, STATE.scores.t4.t);
+        updateGlobalScore();
+      }
+    } else {
+      tile.classList.add("flash-wrong");
+      const left = STATE.matchSelLeft;
+      setTimeout(() => {
+        tile.classList.remove("flash-wrong");
+        left.classList.remove("selected");
+        STATE.matchSelLeft = null;
+      }, 400);
+    }
+  }
+}
+
+// minimal kana → romaji for short readings
+const KANA_RO = {
+  あ:"a",い:"i",う:"u",え:"e",お:"o",
+  か:"ka",き:"ki",く:"ku",け:"ke",こ:"ko",が:"ga",ぎ:"gi",ぐ:"gu",げ:"ge",ご:"go",
+  さ:"sa",し:"shi",す:"su",せ:"se",そ:"so",ざ:"za",じ:"ji",ず:"zu",ぜ:"ze",ぞ:"zo",
+  た:"ta",ち:"chi",つ:"tsu",て:"te",と:"to",だ:"da",ぢ:"ji",づ:"zu",で:"de",ど:"do",
+  な:"na",に:"ni",ぬ:"nu",ね:"ne",の:"no",
+  は:"ha",ひ:"hi",ふ:"fu",へ:"he",ほ:"ho",ば:"ba",び:"bi",ぶ:"bu",べ:"be",ぼ:"bo",
+  ぱ:"pa",ぴ:"pi",ぷ:"pu",ぺ:"pe",ぽ:"po",
+  ま:"ma",み:"mi",む:"mu",め:"me",も:"mo",
+  や:"ya",ゆ:"yu",よ:"yo",
+  ら:"ra",り:"ri",る:"ru",れ:"re",ろ:"ro",
+  わ:"wa",を:"wo",ん:"n",
+  ゃ:"ya",ゅ:"yu",ょ:"yo",っ:""
+};
+function toRomaji(kana) {
+  let out = "";
+  for (let i = 0; i < kana.length; i++) {
+    const c = kana[i];
+    const next = kana[i+1];
+    if ((next === "ゃ" || next === "ゅ" || next === "ょ") && KANA_RO[c]) {
+      const base = KANA_RO[c];
+      const y = KANA_RO[next];
+      out += base.slice(0,-1) + y;
+      i++;
+    } else if (c === "っ" && KANA_RO[next]) {
+      out += KANA_RO[next][0];
+    } else {
+      out += KANA_RO[c] || c;
+    }
+  }
+  return out;
+}
+
+/* ============ SCORE SUMMARY ============ */
+
+function updateGlobalScore() {
+  let totalC = 0, totalT = 0;
+  ["t1","t2","t3","t4"].forEach(k => {
+    totalC += STATE.scores[k].c;
+    totalT += STATE.scores[k].t;
+  });
+  const el = document.getElementById("global-score");
+  if (el) el.textContent = `${totalC} / ${totalT}`;
+  // progress bar: base on questions answered vs total possible
+  const maxQ = TF_QUESTIONS.length + MC_QUESTIONS.length + FILL_QUESTIONS.length + MATCH_PAIRS.length;
+  const pct = maxQ > 0 ? Math.round(100 * totalT / maxQ) : 0;
+  const pf = document.getElementById("progress-fill");
+  if (pf) pf.style.width = pct + "%";
+}
+
+function checkTabDone(tab, scoreElId, total) {
+  if (STATE.scores[tab].t === total) {
+    const sc = document.getElementById(scoreElId);
+    const c = STATE.scores[tab].c;
+    const pct = Math.round(100 * c / total);
+    sc.style.display = "block";
+    sc.innerHTML = `🎉 ぜんぶできました！ <strong>${c} / ${total}</strong> (${pct}%)`;
+    logScore(tab, c, total);
+  }
+  updateGlobalScore();
+}
+
+/* ============ TABS ============ */
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.querySelectorAll(".tab-content").forEach(x => x.classList.remove("active"));
+  document.getElementById(b.dataset.tab).classList.add("active");
+  if (b.dataset.tab === "t5") renderHistory();
+});
+
+/* ============ INIT ============ */
+
+renderTF();
+renderMC();
+renderFill();
+renderMatch();
+renderHistory();
+</script>
+</body>
+</html>
